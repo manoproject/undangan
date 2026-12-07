@@ -2268,8 +2268,13 @@
     async function mountCkEditorOnField(fieldKey, initialHtml) {
       const textareaEl = document.getElementById('ck-target-' + fieldKey);
       if (!textareaEl) return;
-      const mountDiv = document.createElement('div');
-      textareaEl.replaceWith(mountDiv);
+      let mountDiv = document.getElementById('mount-wrap-' + fieldKey);
+      if (!mountDiv) {
+        mountDiv = document.createElement('div');
+        mountDiv.id = 'mount-wrap-' + fieldKey;
+        textareaEl.style.display = 'none';
+        textareaEl.parentNode.insertBefore(mountDiv, textareaEl.nextSibling);
+      }
       const editor = createMsWordEditor('field-' + fieldKey, mountDiv, initialHtml, {
         fullPage: false,
         onChange: () => updateLivePreview()
@@ -2409,7 +2414,8 @@
         }
       }
 
-      await mountCkEditorOnField('tembusan', '');
+      const existingTembusan = document.getElementById('ck-target-tembusan')?.value || '';
+      await mountCkEditorOnField('tembusan', existingTembusan);
 
       autoGenerateLetterNumber();
       updateLivePreview();
@@ -2437,6 +2443,8 @@
       const sig = inst.signatories.find((s) => s.id === sigId) || inst.signatories[0];
 
       const tembusanVal = activeCkEditors['tembusan'] ? activeCkEditors['tembusan'].getData() : '';
+      const tembusanTa = document.getElementById('ck-target-tembusan');
+      if (tembusanTa) tembusanTa.value = tembusanVal;
       const tembusanPlain = tembusanVal.replace(/<[^>]*>/g, '').trim();
       const tembusanHtml = tembusanPlain
         ? `<div style="margin-top:20px; font-size:10.5pt;"><div><u>Tembusan disampaikan kepada Yth.:</u></div><div>${tembusanVal}</div></div>`
@@ -2458,7 +2466,10 @@
         values[f.key] = getFieldValue(f);
       });
 
-      let renderedBody = tpl.bodyHtml;
+      let renderedBody = tpl.bodyHtml || '';
+      if (tembusanPlain && !/{{\s*tembusan_blok\s*}}/.test(renderedBody)) {
+        renderedBody += '<div>{{tembusan_blok}}</div>';
+      }
       Object.entries(values).forEach(([k, v]) => {
         renderedBody = renderedBody.replace(new RegExp(`{{\s*${k}\s*}}`, 'g'), v);
       });
@@ -2489,6 +2500,8 @@
 
     async function resetCurrentDocumentForm() {
       appState.editingDocumentId = null;
+      const tembusanTa = document.getElementById('ck-target-tembusan');
+      if (tembusanTa) tembusanTa.value = '';
       await onSelectTemplateChange();
     }
 
@@ -2512,6 +2525,8 @@
       }
 
       const tembusanVal = activeCkEditors['tembusan'] ? activeCkEditors['tembusan'].getData() : '';
+      const tembusanTa = document.getElementById('ck-target-tembusan');
+      if (tembusanTa) tembusanTa.value = tembusanVal;
       const docId = appState.editingDocumentId || 'doc-' + Date.now();
       const docRecord = {
         id: docId,
