@@ -1391,7 +1391,8 @@
           { key: 'waktu_acara', label: 'Waktu', type: 'text', required: true, defaultValue: 'Pukul 09.00 WIB s.d. selesai' },
           { key: 'tempat_acara', label: 'Tempat Acara', type: 'text', required: true, defaultValue: 'Aula Kantor Kecamatan Tangen' },
           { key: 'acara', label: 'Acara / Agenda', type: 'richtext', required: true, defaultValue: '<p>Rapat Koordinasi Penyelenggaraan Pemerintahan Kecamatan Tangen</p>' },
-          { key: 'pakaian_acara', label: 'Pakaian', type: 'richtext', defaultValue: '<p>Pakaian Dinas Harian (PDH) yang berlaku</p>' },
+          { key: 'pakaian_acara', label: 'Pakaian (Opsional — Kosongkan jika tidak perlu)', type: 'richtext', defaultValue: '' },
+          { key: 'catatan_acara', label: 'Catatan (Opsional — Kosongkan jika tidak perlu)', type: 'richtext', defaultValue: '' },
           { key: 'penutup_undangan', label: 'Paragraf Penutup Undangan', type: 'richtext', defaultValue: '<p>Demikian undangan ini disampaikan, atas perhatian dan kehadirannya diucapkan terima kasih.</p>' },
         ],
         bodyHtml: `
@@ -1420,7 +1421,8 @@
             <tr><td style="padding:3px 0;">Waktu</td><td>:</td><td>{{waktu_acara}}</td></tr>
             <tr><td style="padding:3px 0;">Tempat</td><td>:</td><td>{{tempat_acara}}</td></tr>
             <tr><td style="padding:3px 0; vertical-align:top;">Acara</td><td style="vertical-align:top;">:</td><td>{{acara}}</td></tr>
-            <tr><td style="padding:3px 0; vertical-align:top;">Pakaian</td><td style="vertical-align:top;">:</td><td>{{pakaian_acara}}</td></tr>
+            {{pakaian_acara_blok}}
+            {{catatan_acara_blok}}
           </table>
           <div>{{penutup_undangan}}</div>
           <div class="signature-block" style="margin-top:24px; width:46%; margin-left:54%; text-align:left;">
@@ -1921,7 +1923,7 @@
         'isi_surat', 'dasar_surat', 'untuk_tugas', 'pendahuluan', 'pelaksanaan',
         'hasil_dicapai', 'kesimpulan_saran', 'pembuka_undangan', 'penutup_undangan',
         'pembuka_ba', 'pihak_kesatu', 'pihak_kedua', 'persoalan', 'praanggapan',
-        'fakta', 'analisis', 'uraian_berkas', 'keterangan_berkas', 'acara', 'pakaian_acara'
+        'fakta', 'analisis', 'uraian_berkas', 'keterangan_berkas', 'acara', 'pakaian_acara', 'catatan_acara'
       ];
       tpl.fields = (tpl.fields || []).map((f) => {
         if (f.type === 'textarea' || longKeys.includes(f.key)) {
@@ -1930,6 +1932,35 @@
         }
         return f;
       });
+
+      if (tpl.id === 'tpl-02-surat-undangan') {
+        const pakaianField = tpl.fields.find((f) => f.key === 'pakaian_acara');
+        if (pakaianField) {
+          pakaianField.label = 'Pakaian (Opsional — Kosongkan jika tidak perlu)';
+          if (pakaianField.defaultValue === '<p>Pakaian Dinas Harian (PDH) yang berlaku</p>') {
+            pakaianField.defaultValue = '';
+          }
+        }
+        if (!tpl.fields.some((f) => f.key === 'catatan_acara')) {
+          const idxPakaian = tpl.fields.findIndex((f) => f.key === 'pakaian_acara');
+          const catatanField = {
+            key: 'catatan_acara',
+            label: 'Catatan (Opsional — Kosongkan jika tidak perlu)',
+            type: 'richtext',
+            defaultValue: ''
+          };
+          if (idxPakaian >= 0) tpl.fields.splice(idxPakaian + 1, 0, catatanField);
+          else tpl.fields.push(catatanField);
+        }
+        if (tpl.bodyHtml && tpl.bodyHtml.includes('{{pakaian_acara}}')) {
+          tpl.bodyHtml = tpl.bodyHtml.replace(
+            /<tr><td[^>]*>Pakaian<\/td><td[^>]*>:<\/td><td>{{\s*pakaian_acara\s*}}<\/td><\/tr>/i,
+            '{{pakaian_acara_blok}}\n            {{catatan_acara_blok}}'
+          );
+        } else if (tpl.bodyHtml && tpl.bodyHtml.includes('{{pakaian_acara_blok}}') && !tpl.bodyHtml.includes('{{catatan_acara_blok}}')) {
+          tpl.bodyHtml = tpl.bodyHtml.replace('{{pakaian_acara_blok}}', '{{pakaian_acara_blok}}\n            {{catatan_acara_blok}}');
+        }
+      }
       return tpl;
     }
 
@@ -2701,6 +2732,16 @@
         values[f.key] = getFieldValue(f);
       });
 
+      const pakaianPlain = (values.pakaian_acara || '').replace(/<[^>]*>/g, '').replace(/&nbsp;/gi, '').trim();
+      values.pakaian_acara_blok = pakaianPlain
+        ? `<tr><td style="padding:3px 0; vertical-align:top;">Pakaian</td><td style="vertical-align:top;">:</td><td>${values.pakaian_acara}</td></tr>`
+        : '';
+
+      const catatanPlain = (values.catatan_acara || '').replace(/<[^>]*>/g, '').replace(/&nbsp;/gi, '').trim();
+      values.catatan_acara_blok = catatanPlain
+        ? `<tr><td style="padding:3px 0; vertical-align:top;">Catatan</td><td style="vertical-align:top;">:</td><td>${values.catatan_acara}</td></tr>`
+        : '';
+
       const multiList = appState.multiRecipients || [];
       let extraLampiranPageHtml = '';
       if (multiList.length > 5) {
@@ -2922,7 +2963,7 @@
       '{{nomor_surat}}', '{{kode_klasifikasi}}', '{{sifat_surat}}', '{{lampiran}}',
       '{{perihal}}', '{{tanggal_surat}}', '{{tempat_surat}}', '{{jabatan_tujuan}}',
       '{{alamat_tujuan}}', '{{isi_surat}}', '{{dasar_surat}}', '{{hari_tanggal_acara}}',
-      '{{waktu_acara}}', '{{tempat_acara}}', '{{acara}}', '{{otoritas_penandatangan}}',
+      '{{waktu_acara}}', '{{tempat_acara}}', '{{acara}}', '{{pakaian_acara_blok}}', '{{catatan_acara_blok}}', '{{otoritas_penandatangan}}',
       '{{nama_penandatangan}}', '{{pangkat_penandatangan}}', '{{nip_penandatangan}}', '{{tembusan_blok}}'
     ];
 
