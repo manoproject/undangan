@@ -440,6 +440,50 @@
       width: 297mm;
       min-height: 210mm;
     }
+    .lampiran-tujuan-page {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 2px dashed #94a3b8;
+      page-break-before: always;
+      break-before: page;
+    }
+    .lampiran-tujuan-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 10px;
+      font-family: sans-serif;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .recipient-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .recipient-chip {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .recipient-chip button {
+      background: none;
+      border: none;
+      color: #dc2626;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 13px;
+    }
     .a4-paper p {
       margin-top: 0;
       margin-bottom: 8pt;
@@ -551,6 +595,14 @@
         width: 297mm !important;
       }
       .signature-block { break-inside: avoid; page-break-inside: avoid; }
+      .lampiran-tujuan-page {
+        margin-top: 0 !important;
+        padding-top: 20mm !important;
+        border-top: none !important;
+        page-break-before: always !important;
+        break-before: page !important;
+      }
+      .lampiran-tujuan-badge { display: none !important; }
     }
   </style>
 </head>
@@ -699,6 +751,32 @@
                 <label>Pejabat Penandatangan <span class="req">*</span></label>
                 <select id="select-signatory" onchange="updateLivePreview()"></select>
               </div>
+            </div>
+
+            <!-- PANEL TUJUAN BANYAK (> 5 OTOMATIS HALAMAN LAMPIRAN BARU) -->
+            <div class="card" style="background:#f8fafc; border:1px solid #cbd5e1; padding:13px 15px; margin-bottom:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                <label style="margin:0; font-size:13px; font-weight:700; color:#0f2342;">
+                  📋 Daftar Tujuan Surat Banyak <span id="multi-recipient-counter" class="badge badge-navy" style="margin-left:6px;">0 Tujuan</span>
+                </label>
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="presetKadesTangen()" title="Isi otomatis 7 Kepala Desa se-Kecamatan Tangen">+ 7 Kades Tangen</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="presetForkopimcamTangen()" title="Isi otomatis 6 Unsur Forkopimcam & Instansi">+ 6 Forkopimcam</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="clearMultiRecipients()" style="color:#dc2626;">Kosongkan</button>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px; margin-bottom:6px;">
+                <input type="text" id="input-add-recipient" placeholder="Ketik nama jabatan tujuan lalu tekan Enter atau klik + Tambah..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addSingleRecipient();}" />
+                <button type="button" class="btn btn-primary btn-sm" onclick="addSingleRecipient()" style="white-space:nowrap;">+ Tambah</button>
+              </div>
+              <details style="font-size:12px; color:#475569;">
+                <summary style="cursor:pointer; font-weight:600; color:#1b365d;">Atau tempel banyak tujuan sekaligus (1 tujuan per baris)</summary>
+                <textarea id="textarea-bulk-recipients" rows="4" placeholder="Contoh:&#10;1. Kepala Desa Katelan&#10;2. Kepala Desa Sigit&#10;3. Kepala Desa Ngrombo&#10;4. Kepala Desa Denanyar&#10;5. Kepala Desa Dukuh&#10;6. Kepala Desa Galeh&#10;7. Kepala Desa Jekawal" style="margin-top:6px; font-size:12.5px;" oninput="syncBulkRecipientsToList()"></textarea>
+              </details>
+              <div id="recipient-chips-container" class="recipient-chip-list"></div>
+              <small id="multi-recipient-hint" style="display:block; margin-top:6px; font-size:11.5px; color:#475569;">
+                Kosongkan jika tujuan hanya 1 pihak. Jika diisi <b>1–5 tujuan</b> ditampilkan langsung pada bagian Kepada Yth.; jika <b>lebih dari 5 tujuan (&gt; 5)</b> otomatis menjadi <b>"Daftar Terlampir"</b> dan membuat <b>Halaman Lampiran Baru</b>.
+              </small>
             </div>
 
             <!-- FIELD DINAMIS PER TEMPLATE -->
@@ -1137,6 +1215,7 @@
       regulations: [],
       editingDocumentId: null,
       activeTemplate: null,
+      multiRecipients: [],
     };
 
     const PLACEHOLDER_LOGO_SVG =
@@ -2456,6 +2535,132 @@
       updateLivePreview();
     }
 
+    function renderMultiRecipientChips() {
+      const list = appState.multiRecipients || [];
+      const counterEl = document.getElementById('multi-recipient-counter');
+      const chipsEl = document.getElementById('recipient-chips-container');
+      const hintEl = document.getElementById('multi-recipient-hint');
+      const bulkEl = document.getElementById('textarea-bulk-recipients');
+
+      if (counterEl) {
+        counterEl.textContent = `${list.length} Tujuan` + (list.length > 5 ? ' (Halaman Lampiran Baru)' : '');
+        counterEl.style.background = list.length > 5 ? '#fef3c7' : '#e0e7ff';
+        counterEl.style.color = list.length > 5 ? '#92400e' : '#1b365d';
+      }
+      if (chipsEl) {
+        chipsEl.innerHTML = list.map((item, idx) => `
+          <span class="recipient-chip">
+            <span><b>${idx + 1}.</b> ${item}</span>
+            <button type="button" title="Hapus" onclick="removeSingleRecipient(${idx})">×</button>
+          </span>
+        `).join('');
+      }
+      if (bulkEl && document.activeElement !== bulkEl) {
+        bulkEl.value = list.map((item, idx) => `${idx + 1}. ${item}`).join('\n');
+      }
+      if (hintEl) {
+        if (list.length > 5) {
+          hintEl.innerHTML = `✅ <b>Aktif (${list.length} tujuan &gt; 5):</b> Bagian tujuan pada halaman 1 otomatis berubah menjadi <b>"Daftar Terlampir"</b> dan <b>Halaman Baru (Lampiran Daftar Tujuan)</b> otomatis dibuat di bawah surat.`;
+          hintEl.style.color = '#065f46';
+        } else if (list.length > 0) {
+          hintEl.innerHTML = `ℹ️ <b>${list.length} tujuan (≤ 5):</b> Ditampilkan langsung pada halaman 1. Tambahkan hingga lebih dari 5 tujuan untuk membuat halaman lampiran otomatis.`;
+          hintEl.style.color = '#1e40af';
+        } else {
+          hintEl.innerHTML = `Kosongkan jika tujuan hanya 1 pihak. Jika diisi <b>1–5 tujuan</b> ditampilkan langsung pada bagian Kepada Yth.; jika <b>lebih dari 5 tujuan (&gt; 5)</b> otomatis menjadi <b>"Daftar Terlampir"</b> dan membuat <b>Halaman Lampiran Baru</b>.`;
+          hintEl.style.color = '#475569';
+        }
+      }
+    }
+
+    function addSingleRecipient() {
+      const inp = document.getElementById('input-add-recipient');
+      if (!inp) return;
+      const val = inp.value.trim().replace(/^\d+[\.\)\-]\s*/, '');
+      if (!val) return;
+      appState.multiRecipients.push(val);
+      inp.value = '';
+      renderMultiRecipientChips();
+      updateLivePreview();
+    }
+
+    function removeSingleRecipient(index) {
+      appState.multiRecipients.splice(index, 1);
+      renderMultiRecipientChips();
+      updateLivePreview();
+    }
+
+    function syncBulkRecipientsToList() {
+      const bulkEl = document.getElementById('textarea-bulk-recipients');
+      if (!bulkEl) return;
+      const lines = bulkEl.value
+        .split(/\r?\n/)
+        .map((l) => l.trim().replace(/^\d+[\.\)\-]\s*/, ''))
+        .filter((l) => l.length > 0);
+      appState.multiRecipients = lines;
+      renderMultiRecipientChips();
+      updateLivePreview();
+    }
+
+    function presetKadesTangen() {
+      appState.multiRecipients = [
+        'Kepala Desa Katelan',
+        'Kepala Desa Sigit',
+        'Kepala Desa Ngrombo',
+        'Kepala Desa Denanyar',
+        'Kepala Desa Dukuh',
+        'Kepala Desa Galeh',
+        'Kepala Desa Jekawal'
+      ];
+      renderMultiRecipientChips();
+      updateLivePreview();
+    }
+
+    function presetForkopimcamTangen() {
+      appState.multiRecipients = [
+        'Danramil 11/Tangen Kodim 0725/Sragen',
+        'Kapolsek Tangen Polres Sragen',
+        'Kepala UPTD Puskesmas Tangen',
+        'Kepala KUA Kecamatan Tangen',
+        'Koordinator Wilayah Bidang Pendidikan Kec. Tangen',
+        'Koordinator BPP Kecamatan Tangen'
+      ];
+      renderMultiRecipientChips();
+      updateLivePreview();
+    }
+
+    function clearMultiRecipients() {
+      appState.multiRecipients = [];
+      const bulkEl = document.getElementById('textarea-bulk-recipients');
+      if (bulkEl) bulkEl.value = '';
+      renderMultiRecipientChips();
+      updateLivePreview();
+    }
+
+    function buildLampiranTujuanPageHtml(recipients, meta) {
+      const rowsHtml = recipients.map((r, i) => `
+        <tr>
+          <td style="padding:4px 6px 4px 0; width:28px; vertical-align:top;">${i + 1}.</td>
+          <td style="padding:4px 0; vertical-align:top;">${r}</td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="lampiran-tujuan-page">
+          <div class="lampiran-tujuan-badge">📄 HALAMAN BARU OTOMATIS (LAMPIRAN DAFTAR TUJUAN &gt; 5)</div>
+          <div style="text-align:center; font-weight:bold; font-size:12pt; margin:4px 0 16px; text-transform:uppercase;">
+            DAFTAR PENERIMA SURAT
+          </div>
+
+          <div style="margin-left:12px; margin-bottom:18px;">
+            <div style="margin-bottom:8px;">Kepada Yth. :</div>
+            <table style="border-collapse:collapse; width:100%; margin-left:12px;">
+              ${rowsHtml}
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
     function updateLivePreview() {
       const tpl = appState.activeTemplate;
       if (!tpl) return;
@@ -2472,21 +2677,46 @@
         ? `<div style="margin-top:20px; font-size:10.5pt;"><div><u>Tembusan disampaikan kepada Yth.:</u></div><div>${tembusanVal}</div></div>`
         : '';
 
+      const nomorSuratVal = document.getElementById('input-nomor-surat').value || '....../....../....../2026';
+      const tanggalSuratVal = formatIndoDate(document.getElementById('input-tanggal-surat').value);
+      const otoritasVal = sig ? sig.authorityPrefix.replace(/\n/g, '<br/>') : 'CAMAT TANGEN';
+      const namaTtdVal = sig ? sig.name : '[Nama Pejabat]';
+      const pangkatTtdVal = sig ? sig.rank : '';
+      const nipTtdVal = sig && sig.nip ? `NIP. ${sig.nip}` : '';
+
       const values = {
-        nomor_surat: document.getElementById('input-nomor-surat').value || '....../....../....../2026',
+        nomor_surat: nomorSuratVal,
         kode_klasifikasi: document.getElementById('input-klasifikasi').value || '000',
-        tanggal_surat: formatIndoDate(document.getElementById('input-tanggal-surat').value),
+        tanggal_surat: tanggalSuratVal,
         tempat_surat: inst.cityLocation || 'Tangen',
-        otoritas_penandatangan: sig ? sig.authorityPrefix.replace(/\n/g, '<br/>') : 'CAMAT TANGEN',
-        nama_penandatangan: sig ? sig.name : '[Nama Pejabat]',
-        pangkat_penandatangan: sig ? sig.rank : '',
-        nip_penandatangan: sig && sig.nip ? `NIP. ${sig.nip}` : '',
+        otoritas_penandatangan: otoritasVal,
+        nama_penandatangan: namaTtdVal,
+        pangkat_penandatangan: pangkatTtdVal,
+        nip_penandatangan: nipTtdVal,
         tembusan_blok: tembusanHtml,
       };
 
       (tpl.fields || []).forEach((f) => {
         values[f.key] = getFieldValue(f);
       });
+
+      const multiList = appState.multiRecipients || [];
+      let extraLampiranPageHtml = '';
+      if (multiList.length > 5) {
+        values.jabatan_tujuan = 'Daftar Terlampir';
+        extraLampiranPageHtml = buildLampiranTujuanPageHtml(multiList, {
+          districtName: inst.districtName || 'Kecamatan Tangen',
+          nomorSurat: nomorSuratVal,
+          tanggalSurat: tanggalSuratVal,
+          perihal: values.perihal || tpl.name,
+          otoritasPenandatangan: otoritasVal,
+          namaPenandatangan: namaTtdVal,
+          pangkatPenandatangan: pangkatTtdVal,
+          nipPenandatangan: nipTtdVal,
+        });
+      } else if (multiList.length > 0) {
+        values.jabatan_tujuan = '<br/>' + multiList.map((r, i) => `${i + 1}. ${r}`).join('<br/>');
+      }
 
       let renderedBody = tpl.bodyHtml || '';
       if (tembusanPlain && !/{{\s*tembusan_blok\s*}}/.test(renderedBody)) {
@@ -2511,7 +2741,7 @@
       paper.style.padding = `${m.top}mm ${m.right}mm ${m.bottom}mm ${m.left}mm`;
 
       const kopPart = tpl.useKop ? buildKopSuratHtml() : '';
-      paper.innerHTML = `${kopPart}<div>${renderedBody}</div>`;
+      paper.innerHTML = `${kopPart}<div>${renderedBody}</div>${extraLampiranPageHtml}`;
       applyPreviewZoom();
     }
 
@@ -2522,6 +2752,10 @@
 
     async function resetCurrentDocumentForm() {
       appState.editingDocumentId = null;
+      appState.multiRecipients = [];
+      const bulkEl = document.getElementById('textarea-bulk-recipients');
+      if (bulkEl) bulkEl.value = '';
+      renderMultiRecipientChips();
       const tembusanTa = document.getElementById('ck-target-tembusan');
       if (tembusanTa) tembusanTa.value = '';
       await onSelectTemplateChange();
@@ -2561,6 +2795,7 @@
         letterDate: document.getElementById('input-tanggal-surat').value,
         signatoryId: document.getElementById('select-signatory').value,
         tembusan: tembusanVal,
+        multiRecipients: [...(appState.multiRecipients || [])],
         subject: formData.perihal || tpl.name,
         recipient: formData.jabatan_tujuan || '-',
         formData,
@@ -2603,6 +2838,8 @@
       if (activeCkEditors['tembusan']) {
         activeCkEditors['tembusan'].setData(doc.tembusan || '');
       }
+      appState.multiRecipients = Array.isArray(doc.multiRecipients) ? [...doc.multiRecipients] : [];
+      renderMultiRecipientChips();
 
       for (const f of appState.activeTemplate.fields || []) {
         if (doc.formData && doc.formData[f.key] !== undefined) {
@@ -2637,7 +2874,15 @@
     function exportToWordDoc() {
       const tpl = appState.activeTemplate;
       const m = tpl?.margins || STD_MARGINS;
-      const contentHtml = document.getElementById('a4-document-preview').innerHTML;
+      const previewClone = document.getElementById('a4-document-preview').cloneNode(true);
+      previewClone.querySelectorAll('.lampiran-tujuan-badge').forEach((el) => el.remove());
+      previewClone.querySelectorAll('.lampiran-tujuan-page').forEach((el) => {
+        const br = document.createElement('br');
+        br.setAttribute('clear', 'all');
+        br.style.pageBreakBefore = 'always';
+        el.parentNode.insertBefore(br, el);
+      });
+      const contentHtml = previewClone.innerHTML;
       const subject = document.getElementById('dyn-perihal')?.value || tpl?.name || 'Surat_Dinas';
       const safeFileName = subject.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 50);
 
