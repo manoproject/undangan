@@ -2639,23 +2639,45 @@
     function buildLampiranTujuanPageHtml(recipients, meta) {
       const rowsHtml = recipients.map((r, i) => `
         <tr>
-          <td style="padding:4px 6px 4px 0; width:28px; vertical-align:top;">${i + 1}.</td>
-          <td style="padding:4px 0; vertical-align:top;">${r}</td>
+          <td style="padding:3px 6px 3px 0; width:28px; vertical-align:top;">${i + 1}.</td>
+          <td style="padding:3px 0; vertical-align:top;">Yth. ${r}</td>
         </tr>
       `).join('');
 
       return `
         <div class="lampiran-tujuan-page">
           <div class="lampiran-tujuan-badge">📄 HALAMAN BARU OTOMATIS (LAMPIRAN DAFTAR TUJUAN &gt; 5)</div>
-          <div style="text-align:center; font-weight:bold; font-size:12pt; margin:4px 0 16px; text-transform:uppercase;">
-            DAFTAR PENERIMA SURAT
+          <table style="width:100%; border-collapse:collapse; margin-bottom:18px; font-size:11pt;">
+            <tr>
+              <td style="width:52%;"></td>
+              <td style="width:48%; vertical-align:top;">
+                <table style="border-collapse:collapse; width:100%;">
+                  <tr><td style="width:76px; vertical-align:top;">Lampiran</td><td style="width:12px; vertical-align:top;">:</td><td>Surat ${meta.districtName}</td></tr>
+                  <tr><td style="vertical-align:top;">Nomor</td><td style="vertical-align:top;">:</td><td>${meta.nomorSurat}</td></tr>
+                  <tr><td style="vertical-align:top;">Tanggal</td><td style="vertical-align:top;">:</td><td>${meta.tanggalSurat}</td></tr>
+                  <tr><td style="vertical-align:top;">Hal</td><td style="vertical-align:top;">:</td><td>${meta.perihal}</td></tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+
+          <div style="text-align:center; font-weight:bold; font-size:12pt; margin:16px 0 14px; text-transform:uppercase;">
+            DAFTAR TUJUAN SURAT
           </div>
 
-          <div style="margin-left:12px; margin-bottom:18px;">
-            <div style="margin-bottom:8px;">Kepada Yth. :</div>
+          <div style="margin-left:24px; margin-bottom:18px;">
+            <div style="margin-bottom:6px;">Kepada Yth. :</div>
             <table style="border-collapse:collapse; width:100%; margin-left:12px;">
               ${rowsHtml}
             </table>
+          </div>
+
+          <div class="signature-block" style="margin-top:28px; width:46%; margin-left:54%; text-align:left;">
+            <div>${meta.otoritasPenandatangan}</div>
+            <div style="height:68px;"></div>
+            <div><strong><u>${meta.namaPenandatangan}</u></strong></div>
+            <div>${meta.pangkatPenandatangan}</div>
+            <div>${meta.nipPenandatangan}</div>
           </div>
         </div>
       `;
