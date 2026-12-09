@@ -3,87 +3,218 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIP SURAT — Sistem Informasi Persuratan Kecamatan Tangen Kab. Sragen</title>
-  <!-- Native MS Word-Style Rich Text Engine (Tanpa CKEditor, 100% Offline Ready) -->
+  <title>SIP SURAT — Sistem Informasi Persuratan Kecamatan Tangen Kabupaten Sragen</title>
   <style>
     :root {
       --navy-900: #0f2342;
       --navy-800: #1b365d;
-      --navy-700: #27497a;
-      --gold-600: #b8860b;
-      --gold-500: #d4a017;
-      --gold-100: #fef9e7;
-      --slate-50: #f8fafc;
-      --slate-100: #f1f5f9;
-      --slate-200: #e2e8f0;
-      --slate-300: #cbd5e1;
-      --slate-500: #64748b;
-      --slate-700: #334155;
+      --navy-700: #254a80;
+      --navy-100: #e8eef7;
+      --gold-600: #b0871d;
+      --gold-500: #c59b27;
+      --gold-100: #fdf8e8;
       --slate-900: #0f172a;
-      --emerald-600: #059669;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --emerald-700: #047857;
       --emerald-100: #d1fae5;
-      --amber-600: #d97706;
+      --amber-700: #b45309;
       --amber-100: #fef3c7;
-      --rose-600: #e11d48;
-      --rose-100: #ffe4e6;
-      --radius: 10px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --red-700: #b91c1c;
+      --red-100: #fee2e2;
+      --sidebar-width: 268px;
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
-      background: var(--slate-100);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--slate-100);
       color: var(--slate-900);
       display: flex;
       min-height: 100vh;
     }
 
-    /* SIDEBAR */
+
+    /* ================= LOGIN OVERLAY & ROLE AUTH ================= */
+    #login-screen-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 55%, #0b1930 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #login-screen-overlay.hidden {
+      display: none !important;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      border-top: 5px solid var(--gold-500);
+    }
+    .login-header {
+      background: var(--slate-50);
+      padding: 24px 24px 18px;
+      text-align: center;
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .login-header .login-emblem {
+      width: 64px;
+      height: 74px;
+      margin: 0 auto 10px;
+      display: block;
+    }
+    .login-header h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: 0.4px;
+    }
+    .login-header p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+    .login-body {
+      padding: 22px 24px 24px;
+    }
+    .role-selector-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--slate-100);
+      padding: 4px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      border: 1px solid var(--slate-200);
+    }
+    .role-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--slate-600);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .role-tab-btn.active {
+      background: var(--navy-800);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 35, 66, 0.2);
+    }
+    .login-error-msg {
+      background: var(--red-100);
+      color: var(--red-700);
+      border: 1px solid #fca5a5;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .login-demo-hint {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: var(--gold-100);
+      border: 1px solid #fde68a;
+      border-radius: 7px;
+      font-size: 11.5px;
+      color: #78350f;
+      line-height: 1.45;
+    }
+    .user-session-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-300);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy-900);
+    }
+    .role-badge-admin {
+      background: var(--gold-500);
+      color: var(--navy-900);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .role-badge-user {
+      background: var(--navy-800);
+      color: #ffffff;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    /* ================= SIDEBAR ================= */
     .sidebar {
-      width: 268px;
+      width: var(--sidebar-width);
       background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
       color: #fff;
       display: flex;
       flex-direction: column;
-      flex-shrink: 0;
-      position: sticky;
+      position: fixed;
       top: 0;
-      height: 100vh;
+      bottom: 0;
+      left: 0;
+      z-index: 50;
       overflow-y: auto;
-      z-index: 20;
+      border-right: 3px solid var(--gold-500);
     }
     .sidebar-brand {
-      padding: 20px 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
     }
-    .brand-emblem {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .sidebar-brand .badge-top {
+      display: inline-block;
+      background: var(--gold-500);
+      color: var(--navy-900);
       font-weight: 800;
-      font-size: 16px;
-      color: #fff;
-      flex-shrink: 0;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
     }
-    .brand-text h1 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.3px; }
-    .brand-text p { margin: 2px 0 0; font-size: 11px; color: rgba(255, 255, 255, 0.72); }
-
+    .sidebar-brand h1 {
+      margin: 6px 0 2px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    .sidebar-brand p {
+      margin: 0;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
     .nav-group-label {
       padding: 14px 18px 6px;
-      font-size: 10.5px;
+      font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      color: rgba(255, 255, 255, 0.52);
+      color: #94a3b8;
       font-weight: 700;
     }
     .nav-item {
@@ -91,24 +222,44 @@
       align-items: center;
       gap: 10px;
       padding: 10px 18px;
-      color: rgba(255, 255, 255, 0.86);
+      color: #e2e8f0;
       text-decoration: none;
-      font-size: 13.5px;
+      font-size: 13px;
+      font-weight: 500;
       cursor: pointer;
       border-left: 3px solid transparent;
       transition: all 0.15s ease;
     }
-    .nav-item:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
-    .nav-item.active {
-      background: rgba(212, 160, 23, 0.16);
-      border-left-color: var(--gold-500);
+    .nav-item:hover {
+      background: rgba(255,255,255,0.08);
       color: #fff;
-      font-weight: 600;
     }
-    .nav-item.admin-only.locked { opacity: 0.42; pointer-events: none; }
+    .nav-item.active {
+      background: rgba(197, 155, 39, 0.18);
+      color: #fff;
+      border-left-color: var(--gold-500);
+      font-weight: 700;
+    }
+    .nav-item.admin-only.locked {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 14px 18px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 11px;
+      color: #cbd5e1;
+    }
 
-    /* MAIN SHELL */
-    .main-shell { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    /* ================= MAIN CONTENT ================= */
+    .main-wrapper {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
     .topbar {
       background: #fff;
       border-bottom: 1px solid var(--slate-200);
@@ -119,17 +270,28 @@
       gap: 12px;
       position: sticky;
       top: 0;
-      z-index: 15;
+      z-index: 40;
     }
-    .topbar-left { display: flex; align-items: center; gap: 12px; }
-    .topbar-title { font-size: 17px; font-weight: 700; color: var(--navy-900); margin: 0; }
-    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-
+    .topbar-left h2 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--navy-900);
+    }
+    .topbar-left span {
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .mode-switch {
       display: inline-flex;
       background: var(--slate-100);
       border: 1px solid var(--slate-300);
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 2px;
     }
     .mode-btn {
@@ -138,63 +300,72 @@
       padding: 5px 11px;
       font-size: 12px;
       font-weight: 600;
-      border-radius: 6px;
+      border-radius: 4px;
       cursor: pointer;
       color: var(--slate-700);
     }
-    .mode-btn.active { background: var(--navy-800); color: #fff; }
+    .mode-btn.active {
+      background: var(--navy-800);
+      color: #fff;
+    }
+    .content-area {
+      padding: 22px 24px;
+      flex: 1;
+    }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
 
-    /* BUTTONS */
+    /* ================= UI COMPONENTS ================= */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       padding: 8px 14px;
-      border-radius: 8px;
+      border-radius: 6px;
       font-size: 13px;
       font-weight: 600;
-      border: 1px solid transparent;
       cursor: pointer;
-      transition: all 0.15s ease;
+      border: 1px solid transparent;
+      transition: 0.15s;
       text-decoration: none;
     }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
     .btn-primary { background: var(--navy-800); color: #fff; }
     .btn-primary:hover { background: var(--navy-900); }
-    .btn-gold { background: var(--gold-600); color: #fff; }
-    .btn-gold:hover { background: #9a6f08; }
-    .btn-success { background: var(--emerald-600); color: #fff; }
-    .btn-success:hover { background: #047857; }
+    .btn-gold { background: var(--gold-500); color: var(--navy-900); }
+    .btn-gold:hover { background: var(--gold-600); color: #fff; }
+    .btn-success { background: var(--emerald-700); color: #fff; }
+    .btn-success:hover { opacity: 0.92; }
+    .btn-danger { background: var(--red-700); color: #fff; }
     .btn-outline { background: #fff; border-color: var(--slate-300); color: var(--slate-700); }
     .btn-outline:hover { background: var(--slate-50); border-color: var(--slate-500); }
-    .btn-danger { background: var(--rose-600); color: #fff; }
-    .btn-sm { padding: 5px 10px; font-size: 12px; }
-
-    /* CONTENT VIEWS */
-    .content-area { padding: 22px 24px; flex: 1; }
-    .view-section { display: none; }
-    .view-section.active { display: block; }
 
     .card {
       background: #fff;
       border: 1px solid var(--slate-200);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
+      border-radius: 10px;
       padding: 18px 20px;
       margin-bottom: 18px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
     }
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
       margin-bottom: 14px;
       padding-bottom: 10px;
-      border-bottom: 1px solid var(--slate-100);
+      border-bottom: 1px solid var(--slate-200);
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .card-title { margin: 0; font-size: 15.5px; font-weight: 700; color: var(--navy-900); }
+    .card-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
 
-    /* STATS & GRIDS */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -204,39 +375,21 @@
     .stat-card {
       background: #fff;
       border: 1px solid var(--slate-200);
-      border-radius: var(--radius);
-      padding: 16px;
-      border-top: 3px solid var(--navy-800);
+      border-left: 4px solid var(--navy-800);
+      border-radius: 8px;
+      padding: 14px 16px;
     }
-    .stat-card.gold { border-top-color: var(--gold-500); }
-    .stat-card.emerald { border-top-color: var(--emerald-600); }
+    .stat-card.gold { border-left-color: var(--gold-500); }
+    .stat-card.emerald { border-left-color: var(--emerald-700); }
     .stat-label { font-size: 12px; color: var(--slate-500); font-weight: 600; }
-    .stat-value { font-size: 26px; font-weight: 800; color: var(--navy-900); margin-top: 4px; }
+    .stat-value { font-size: 24px; font-weight: 800; color: var(--navy-900); margin-top: 4px; }
 
-    .template-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 14px;
-    }
-    .template-card {
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius);
-      padding: 14px;
-      background: #fff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .template-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--navy-700); }
-
-    /* FORMS */
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
     }
-    .form-group { margin-bottom: 14px; }
+    .form-group { margin-bottom: 12px; }
     .form-group label {
       display: block;
       font-size: 12.5px;
@@ -244,95 +397,285 @@
       color: var(--slate-700);
       margin-bottom: 5px;
     }
-    .form-group label .req { color: var(--rose-600); }
+    .form-group label .req { color: var(--red-700); }
     input[type="text"], input[type="date"], input[type="number"], select, textarea {
       width: 100%;
-      padding: 8px 11px;
+      padding: 8px 10px;
       border: 1px solid var(--slate-300);
-      border-radius: 7px;
-      font-size: 13.5px;
+      border-radius: 6px;
+      font-size: 13px;
       font-family: inherit;
-      background: #fff;
       color: var(--slate-900);
+      background: #fff;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: var(--navy-700);
-      box-shadow: 0 0 0 3px rgba(39, 73, 122, 0.12);
+      border-color: var(--navy-800);
+      box-shadow: 0 0 0 2px rgba(27, 54, 93, 0.12);
     }
 
-    /* MS WORD-STYLE RIBBON & DOCUMENT EDITOR */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-verified { background: var(--emerald-100); color: var(--emerald-700); }
+    .badge-unverified { background: var(--amber-100); color: var(--amber-700); }
+    .badge-navy { background: var(--navy-100); color: var(--navy-800); }
+
+    .alert-box {
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      border: 1px solid transparent;
+    }
+    .alert-warning { background: var(--amber-100); color: var(--amber-700); border-color: #fcd34d; }
+    .alert-info { background: var(--navy-100); color: var(--navy-800); border-color: #bfdbfe; }
+
+    /* ================= TABLES ================= */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .data-table th, .data-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--slate-200);
+      text-align: left;
+      vertical-align: top;
+    }
+    .data-table th {
+      background: var(--slate-50);
+      font-weight: 700;
+      color: var(--slate-700);
+      font-size: 12px;
+    }
+    .data-table tr:hover td { background: var(--slate-50); }
+
+    /* ================= TEMPLATE CARDS ================= */
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .template-card {
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.15s;
+    }
+    .template-card:hover {
+      border-color: var(--navy-800);
+      box-shadow: 0 4px 10px rgba(15, 35, 66, 0.08);
+    }
+
+    /* ================= MULTI-RECIPIENT BOX ================= */
+    .multi-recipient-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-300);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .recipient-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .recipient-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--navy-100);
+      color: var(--navy-900);
+      border: 1px solid #bfdbfe;
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .recipient-chip button {
+      border: none;
+      background: transparent;
+      color: var(--red-700);
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 13px;
+    }
+    .lampiran-tujuan-page {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 2px dashed #94a3b8;
+      page-break-before: always;
+      break-before: page;
+    }
+    .lampiran-tujuan-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-family: Arial, sans-serif;
+      font-size: 9pt;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    /* ================= SPLIT SCREEN LETTER EDITOR & PREVIEW ================= */
+    .split-editor-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1180px) {
+      .split-editor-layout { grid-template-columns: 1fr; }
+    }
+    .preview-pane-wrapper {
+      background: #525659;
+      padding: 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .preview-toolbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      color: #fff;
+      font-size: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ================= A4 PAPER & OFFICIAL DOCUMENT STYLES ================= */
+    /* Standar Permendagri No. 18 Tahun 2024 & Peraturan ANRI No. 5 Tahun 2021:
+       - Surat Dinas: Arial 12pt
+       - Pengaturan & Penetapan (Peraturan/Keputusan/SK): Bookman Old Style 12pt */
+    .a4-paper {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      color: #000000;
+      padding: 20mm 20mm 20mm 25mm;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12pt;
+      line-height: 1.35;
+      transform-origin: top center;
+    }
+    .a4-paper.font-regulasi {
+      font-family: 'Bookman Old Style', Georgia, 'Times New Roman', serif;
+    }
+    .a4-paper.landscape {
+      width: 297mm;
+      min-height: 210mm;
+    }
+    .a4-paper p { margin: 0 0 8pt 0; }
+    .a4-paper ul, .a4-paper ol { margin: 4pt 0 8pt 20pt; padding: 0; }
+    .kop-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .kop-border-double {
+      border-bottom: 3pt double #000000;
+      padding-bottom: 6pt;
+      margin-bottom: 14pt;
+    }
+    .kop-border-single {
+      border-bottom: 1.5pt solid #000000;
+      padding-bottom: 6pt;
+      margin-bottom: 14pt;
+    }
+
+    /* ================= CUSTOM MICROSOFT WORD STYLE EDITOR ================= */
     .word-editor-wrapper {
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      background: #e2e8f0;
       overflow: hidden;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      background: #f3f4f6;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     }
     .word-ribbon-tabs {
-      display: flex;
-      align-items: center;
       background: #1b365d;
       color: #fff;
-      padding: 4px 10px 0;
-      gap: 4px;
+      padding: 5px 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
       font-size: 11.5px;
     }
     .word-ribbon-tab {
-      padding: 5px 12px;
-      border-radius: 6px 6px 0 0;
-      cursor: pointer;
-      color: rgba(255,255,255,0.85);
-      font-weight: 600;
-      user-select: none;
-    }
-    .word-ribbon-tab.active {
       background: #f8fafc;
-      color: #0f2342;
+      color: #1b365d;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 5px 5px 0 0;
     }
     .word-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px;
-      padding: 7px 10px;
       background: #f8fafc;
       border-bottom: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
     }
     .word-tool-group {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      padding-right: 7px;
+      gap: 2px;
+      padding-right: 6px;
       margin-right: 4px;
       border-right: 1px solid #cbd5e1;
     }
     .word-tool-group:last-child { border-right: none; }
     .word-btn {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
+      background: transparent;
+      border: 1px solid transparent;
       border-radius: 4px;
-      padding: 4px 7px;
+      padding: 3px 6px;
       font-size: 12px;
       color: #1e293b;
       cursor: pointer;
+      min-width: 26px;
+      height: 26px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 26px;
-      height: 27px;
-      transition: all 0.1s ease;
+      font-family: inherit;
     }
-    .word-btn:hover { background: #e0e7ff; border-color: #1b365d; color: #0f2342; }
-    .word-btn.active-mode { background: #1b365d; color: #fff; border-color: #0f2342; }
+    .word-btn:hover {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+    }
+    .word-btn.active-mode {
+      background: #dbeafe;
+      border-color: #3b82f6;
+      color: #1d4ed8;
+      font-weight: 700;
+    }
     .word-select {
-      padding: 3px 6px !important;
-      font-size: 12px !important;
-      height: 27px !important;
-      width: auto !important;
-      border-radius: 4px !important;
+      padding: 2px 5px !important;
+      height: 26px;
+      font-size: 11.5px !important;
       border: 1px solid #cbd5e1 !important;
+      border-radius: 4px !important;
       background: #fff !important;
+      width: auto !important;
     }
     .word-color-picker {
       width: 24px;
@@ -346,308 +689,199 @@
     .word-canvas-area {
       background: #cbd5e1;
       padding: 16px;
-      max-height: 580px;
-      overflow-y: auto;
       display: flex;
       justify-content: center;
+      max-height: 620px;
+      overflow: auto;
     }
     .word-canvas-area.compact {
-      padding: 8px;
-      background: #f1f5f9;
+      background: #e2e8f0;
+      padding: 10px;
       max-height: 360px;
     }
     .word-editable-sheet {
-      width: 100%;
-      min-height: 170px;
       background: #ffffff;
       color: #000000;
-      font-family: 'Bookman Old Style', Georgia, 'Times New Roman', serif;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 12pt;
-      line-height: 1.4;
+      line-height: 1.35;
+      width: 100%;
+      min-height: 145px;
       padding: 14px 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.14);
       outline: none;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-      cursor: text;
     }
     .word-editable-sheet.a4-sheet-mode {
       width: 210mm;
-      min-height: 260mm;
-      padding: 18mm 20mm 18mm 25mm;
-      box-shadow: 0 6px 18px rgba(15,23,42,0.2);
+      min-height: 297mm;
+      padding: 20mm 20mm 20mm 25mm;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.22);
     }
-    .word-editable-sheet table td, .word-editable-sheet table th {
-      outline: 1px dashed #94a3b8;
-      min-width: 20px;
-    }
+    .word-editable-sheet p { margin: 0 0 8pt 0; }
+    .word-editable-sheet table { border-collapse: collapse; }
     .word-html-source {
       width: 100%;
-      min-height: 380px;
-      font-family: 'Consolas', 'Courier New', monospace !important;
-      font-size: 12.5px !important;
-      background: #0f172a !important;
-      color: #e2e8f0 !important;
-      padding: 14px !important;
-      border: none !important;
-      border-radius: 0 !important;
+      min-height: 220px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px;
+      border: none;
       display: none;
     }
     .word-statusbar {
-      background: #f1f5f9;
-      border-top: 1px solid #cbd5e1;
-      padding: 4px 12px;
+      background: #1b365d;
+      color: #e2e8f0;
       font-size: 11px;
-      color: #475569;
+      padding: 4px 12px;
       display: flex;
       justify-content: space-between;
-    }
-
-    /* SPLIT EDITOR LAYOUT */
-    .split-editor {
-      display: grid;
-      grid-template-columns: 1.08fr 1.12fr;
-      gap: 20px;
-      align-items: start;
-    }
-    @media (max-width: 1120px) {
-      .split-editor { grid-template-columns: 1fr; }
-    }
-
-    /* A4 PREVIEW PAPER */
-    .preview-stage {
-      background: #cbd5e1;
-      padding: 20px;
-      border-radius: var(--radius);
-      overflow: auto;
-      max-height: 84vh;
-      display: flex;
-      flex-direction: column;
       align-items: center;
     }
-    .a4-paper {
-      width: 210mm;
-      min-height: 297mm;
-      background: #fff;
-      color: #000;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-      padding: 20mm 20mm 20mm 25mm;
-      font-family: 'Bookman Old Style', Georgia, 'Times New Roman', serif;
-      font-size: 12pt;
-      line-height: 1.35;
-      transform-origin: top center;
-      position: relative;
-    }
-    .a4-paper.landscape {
-      width: 297mm;
-      min-height: 210mm;
-    }
-    .lampiran-tujuan-page {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 2px dashed #94a3b8;
-      page-break-before: always;
-      break-before: page;
-    }
-    .lampiran-tujuan-badge {
-      display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
-      font-size: 10px;
-      font-family: sans-serif;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-bottom: 10px;
-    }
-    .recipient-chip-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .recipient-chip {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e3a8a;
-      font-size: 12px;
-      padding: 3px 9px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .recipient-chip button {
-      background: none;
-      border: none;
-      color: #dc2626;
-      font-weight: bold;
-      cursor: pointer;
-      padding: 0 2px;
-      font-size: 13px;
-    }
-    .a4-paper p {
-      margin-top: 0;
-      margin-bottom: 8pt;
-    }
-    .a4-paper table {
-      border-collapse: collapse;
-    }
-    .a4-paper figure.table {
-      margin: 8pt 0;
-      width: 100%;
-    }
-    .a4-paper figure.table table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    .a4-paper figure.table td, .a4-paper figure.table th {
-      border: 1px solid #000;
-      padding: 4px 6px;
-    }
-
-    /* KOP SURAT DINAS */
-    .kop-table { width: 100%; border-collapse: collapse; }
-    .kop-border-double { border-bottom: 3px double #000; padding-bottom: 6px; margin-bottom: 14px; }
-    .kop-border-single { border-bottom: 1.5px solid #000; padding-bottom: 6px; margin-bottom: 14px; }
-
-    /* BADGES & ALERTS */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .badge-verified { background: var(--emerald-100); color: var(--emerald-600); }
-    .badge-unverified { background: var(--amber-100); color: var(--amber-600); }
-    .badge-navy { background: #e0e7ff; color: var(--navy-800); }
-
-    .alert-banner {
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      margin-bottom: 12px;
-      border-left: 4px solid;
-    }
-    .alert-warning { background: var(--amber-100); border-color: var(--amber-600); color: #78350f; }
-    .alert-danger { background: var(--rose-100); border-color: var(--rose-600); color: #881337; }
-    .alert-info { background: #eff6ff; border-color: var(--navy-700); color: var(--navy-900); }
-
-    /* TABLES */
-    .table-wrap { overflow-x: auto; }
-    table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    table.data-table th, table.data-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--slate-200);
-      text-align: left;
-      vertical-align: top;
-    }
-    table.data-table th { background: var(--slate-50); font-weight: 700; color: var(--slate-700); }
 
     .placeholder-chip {
       display: inline-block;
-      background: var(--gold-100);
-      border: 1px solid var(--gold-500);
-      color: #713f12;
+      background: var(--navy-100);
+      color: var(--navy-800);
+      border: 1px solid #bfdbfe;
+      padding: 3px 8px;
+      border-radius: 5px;
       font-family: monospace;
       font-size: 11.5px;
-      padding: 3px 7px;
-      border-radius: 5px;
       margin: 2px;
       cursor: pointer;
     }
+    .placeholder-chip:hover {
+      background: var(--navy-800);
+      color: #fff;
+    }
 
-    /* PRINT / PDF STYLES */
+    /* ================= PRINT / PDF MEDIA QUERY ================= */
     @media print {
-      @page { size: A4; margin: 0; }
-      html, body {
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #fff !important;
-        height: auto !important;
-        overflow: visible !important;
+      @page {
+        size: A4 portrait;
+        margin: 0;
       }
-      .sidebar, .topbar, .split-editor > .card, .preview-stage > .card, #view-buat-surat ~ * {
+      body { background: #fff !important; }
+      #login-screen-overlay, .sidebar, .topbar, .no-print, .editor-form-column, .preview-toolbar, .lampiran-tujuan-badge {
         display: none !important;
       }
-      .main-shell, .content-area, #view-buat-surat, .split-editor, .preview-stage {
-        display: block !important;
-        position: static !important;
-        width: 100% !important;
-        max-height: none !important;
-        height: auto !important;
-        overflow: visible !important;
-        padding: 0 !important;
-        margin: 0 !important;
+      .main-wrapper { margin-left: 0 !important; }
+      .content-area { padding: 0 !important; }
+      .split-editor-layout { display: block !important; }
+      .preview-pane-wrapper {
         background: #fff !important;
+        padding: 0 !important;
+        overflow: visible !important;
       }
-      #a4-document-preview {
-        position: static !important;
-        width: 210mm !important;
-        min-height: auto !important;
-        margin: 0 auto !important;
+      .a4-paper {
         box-shadow: none !important;
         transform: none !important;
-        page-break-after: avoid !important;
-        break-after: avoid !important;
+        width: 100% !important;
+        min-height: auto !important;
       }
-      #a4-document-preview.landscape {
-        width: 297mm !important;
-      }
-      .signature-block { break-inside: avoid; page-break-inside: avoid; }
       .lampiran-tujuan-page {
+        border-top: none !important;
         margin-top: 0 !important;
         padding-top: 20mm !important;
-        border-top: none !important;
         page-break-before: always !important;
         break-before: page !important;
       }
-      .lampiran-tujuan-badge { display: none !important; }
+      .signature-block { page-break-inside: avoid; }
     }
   </style>
 </head>
 <body>
 
-  <!-- SIDEBAR -->
+  <!-- ================= HALAMAN LOGIN (ADMIN & USER) ================= -->
+  <div id="login-screen-overlay">
+    <div class="login-card">
+      <div class="login-header">
+        <img id="login-logo-img" class="login-emblem" alt="Logo Pemkab Sragen" />
+        <span class="badge-top" style="margin-bottom:6px;">Pemerintah Kabupaten Sragen</span>
+        <h2>SIP SURAT TANGEN</h2>
+        <p>Sistem Informasi Persuratan & Tata Naskah Dinas<br/>Kantor Kecamatan Tangen</p>
+      </div>
+      <div class="login-body">
+        <div class="role-selector-tabs">
+          <button type="button" class="role-tab-btn active" id="tab-login-user" onclick="selectLoginRoleTab('USER')">👤 Login User (Staf)</button>
+          <button type="button" class="role-tab-btn" id="tab-login-admin" onclick="selectLoginRoleTab('ADMIN')">🛡️ Login Admin</button>
+        </div>
+
+        <div id="login-error-box" class="login-error-msg"></div>
+
+        <form onsubmit="handleLoginSubmit(event)">
+          <div class="form-group">
+            <label for="login-username">Username <span class="req">*</span></label>
+            <input type="text" id="login-username" placeholder="Masukkan username..." required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Kata Sandi (Password) <span class="req">*</span></label>
+            <div style="display:flex; gap:6px;">
+              <input type="password" id="login-password" placeholder="Masukkan kata sandi..." required autocomplete="current-password" />
+              <button type="button" class="btn btn-outline btn-sm" onclick="toggleLoginPasswordVisibility()" title="Tampilkan/Sembunyikan Sandi">👁️</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:10px; font-size:14px; margin-top:4px;">
+            🔐 Masuk ke Aplikasi
+          </button>
+        </form>
+
+        <div class="login-demo-hint" id="login-credential-hint">
+          <strong>Akun Default Bawaan:</strong><br/>
+          • <b>User (Staf/Operator):</b> username <code>user</code> | sandi <code>user123</code><br/>
+          • <b>Admin (Tata Usaha/Prakom):</b> username <code>admin</code> | sandi <code>admin123</code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= SIDEBAR NAVIGATION ================= -->
   <aside class="sidebar">
     <div class="sidebar-brand">
-      <div class="brand-emblem">SIP</div>
-      <div class="brand-text">
-        <h1>SIP SURAT TANGEN</h1>
-        <p>Kabupaten Sragen • Jawa Tengah</p>
-      </div>
+      <span class="badge-top">Pemkab Sragen</span>
+      <h1>SIP SURAT TANGEN</h1>
+      <p>Tata Naskah Dinas & Kearsipan<br/>Kantor Kecamatan Tangen</p>
     </div>
 
     <div class="nav-group-label">Menu Utama</div>
     <a class="nav-item active" data-view="dashboard" onclick="navigateTo('dashboard')">📊 Dashboard</a>
     <a class="nav-item" data-view="buat-surat" onclick="navigateTo('buat-surat')">✍️ Buat Surat</a>
-    <a class="nav-item" data-view="semua-template" onclick="navigateTo('semua-template')">📑 Semua Template (31)</a>
+    <a class="nav-item" data-view="semua-template" onclick="navigateTo('semua-template')">📂 Semua Template (31)</a>
     <a class="nav-item admin-only" data-view="editor-template" onclick="navigateTo('editor-template')">📝 Editor Template (MS Word)</a>
     <a class="nav-item" data-view="kode-klasifikasi" onclick="navigateTo('kode-klasifikasi')">🗂️ Kode Klasifikasi Arsip</a>
+    <a class="nav-item" data-view="draft-surat" onclick="navigateTo('draft-surat')">🕒 Draft Surat</a>
+    <a class="nav-item" data-view="riwayat-dokumen" onclick="navigateTo('riwayat-dokumen')">📑 Riwayat Dokumen</a>
 
-    <div class="nav-group-label">Arsip & Dokumen</div>
-    <a class="nav-item" data-view="draft-surat" onclick="navigateTo('draft-surat')">📝 Draft Surat</a>
-    <a class="nav-item" data-view="riwayat-dokumen" onclick="navigateTo('riwayat-dokumen')">🏛️ Riwayat Dokumen</a>
-
-    <div class="nav-group-label">Konfigurasi & Regulasi</div>
-    <a class="nav-item admin-only" data-view="pengaturan-identitas" onclick="navigateTo('pengaturan-identitas')">🏢 Identitas & Kop Surat</a>
-    <a class="nav-item admin-only" data-view="pengaturan-penomoran" onclick="navigateTo('pengaturan-penomoran')">🔢 Pengaturan Penomoran</a>
+    <div class="nav-group-label">Konfigurasi & Data</div>
+    <a class="nav-item admin-only" data-view="pengaturan-identitas" onclick="navigateTo('pengaturan-identitas')">🏛️ Identitas & Kop Surat</a>
+    <a class="nav-item admin-only" data-view="pengaturan-penomoran" onclick="navigateTo('pengaturan-penomoran')">🔢 Penomoran Otomatis</a>
+    <a class="nav-item admin-only" data-view="manajemen-akun" onclick="navigateTo('manajemen-akun')">👥 Manajemen Akun & Role</a>
     <a class="nav-item" data-view="referensi-regulasi" onclick="navigateTo('referensi-regulasi')">⚖️ Referensi Regulasi</a>
     <a class="nav-item" data-view="backup-restore" onclick="navigateTo('backup-restore')">💾 Backup & Restore Data</a>
+
+    <div class="sidebar-footer">
+      <div><strong>Standar Font Regulasi:</strong></div>
+      <div>• Surat Dinas: Arial 12 pt<br/>• Pengaturan/SK: Bookman Old Style 12 pt<br/>(Permendagri 18/2024 & PerANRI 5/2021)</div>
+    </div>
   </aside>
 
-  <!-- MAIN SHELL -->
-  <div class="main-shell">
+  <!-- ================= MAIN WORKSPACE ================= -->
+  <div class="main-wrapper">
     <header class="topbar">
       <div class="topbar-left">
-        <h2 class="topbar-title" id="topbar-title">Dashboard Persuratan Kecamatan Tangen</h2>
+        <h2 id="topbar-title">Dashboard Persuratan Kecamatan Tangen</h2>
+        <span id="topbar-subtitle">Pemerintah Kabupaten Sragen — Kantor Kecamatan Tangen</span>
       </div>
-      <div class="topbar-actions">
-        <div class="mode-switch" title="Pilih Hak Akses Aplikasi">
-          <button class="mode-btn active" id="btn-mode-admin" onclick="setAppMode('ADMIN')">Admin</button>
-          <button class="mode-btn" id="btn-mode-user" onclick="setAppMode('USER')">Pengguna</button>
+      <div class="topbar-right">
+        <div class="user-session-pill" id="topbar-session-info">
+          <span id="session-user-fullname">Pengguna</span>
+          <span id="session-user-role-badge" class="role-badge-user">USER</span>
         </div>
-        <button class="btn btn-primary btn-sm" onclick="navigateTo('buat-surat')">+ Buat Surat</button>
+        <button type="button" class="btn btn-gold" onclick="navigateTo('buat-surat')">+ Buat Surat</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="handleLogout()" title="Keluar dari Sesi Login">🚪 Keluar</button>
       </div>
     </header>
 
@@ -660,11 +894,11 @@
             <div class="stat-label">Draft Tersimpan</div>
             <div class="stat-value" id="stat-drafts">0</div>
           </div>
-          <div class="stat-card gold">
-            <div class="stat-label">Dokumen Selesai</div>
+          <div class="stat-card emerald">
+            <div class="stat-label">Dokumen Final / Tercetak</div>
             <div class="stat-value" id="stat-finals">0</div>
           </div>
-          <div class="stat-card emerald">
+          <div class="stat-card gold">
             <div class="stat-label">Template Naskah Dinas</div>
             <div class="stat-value" id="stat-templates">31</div>
           </div>
@@ -676,7 +910,7 @@
 
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">Template Naskah Dinas Sering Digunakan</h3>
+            <h3 class="card-title">Akses Cepat Template Naskah Dinas Populer</h3>
             <button class="btn btn-outline btn-sm" onclick="navigateTo('semua-template')">Lihat Semua 31 Template →</button>
           </div>
           <div class="template-grid" id="dashboard-quick-templates"></div>
@@ -684,17 +918,17 @@
 
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">Surat Terbaru</h3>
-            <input type="text" id="dashboard-search" placeholder="Cari nomor atau perihal surat..." style="max-width: 260px;" oninput="renderDashboard()" />
+            <h3 class="card-title">Riwayat Dokumen Terbaru</h3>
+            <input type="text" id="dashboard-search" placeholder="Cari nomor surat atau perihal..." style="max-width:260px;" oninput="renderDashboard()" />
           </div>
-          <div class="table-wrap">
+          <div style="overflow-x:auto;">
             <table class="data-table">
               <thead>
                 <tr>
                   <th>Tanggal</th>
                   <th>Nomor Surat</th>
                   <th>Jenis Naskah</th>
-                  <th>Perihal / Judul</th>
+                  <th>Perihal</th>
                   <th>Status</th>
                   <th>Aksi</th>
                 </tr>
@@ -705,131 +939,130 @@
         </div>
       </section>
 
-      <!-- 2. BUAT SURAT (DENGAN CKEDITOR 5 CLASSIC AKTIF) -->
+      <!-- 2. BUAT SURAT -->
       <section id="view-buat-surat" class="view-section">
-        <div class="split-editor">
-          <div class="card">
-            <div class="card-header">
-              <h3 class="card-title">Formulir Naskah Dinas (Editor MS Word)</h3>
-              <button class="btn btn-outline btn-sm" onclick="resetCurrentDocumentForm()">Reset Form</button>
-            </div>
-
-            <div class="alert-banner alert-info">
-              <strong>Editor Gaya Microsoft Word Aktif:</strong> Mendukung pengaturan Font, Ukuran, Rata Kanan-Kiri (Justify), Tabel, Indentasi, serta tombol <code>Tab</code> otomatis menjorok 4 spasi tanpa pindah kolom.
-            </div>
-
-            <div id="duplicate-number-warning" class="alert-banner alert-danger" style="display:none;"></div>
-            <div id="unresolved-placeholder-alert" class="alert-banner alert-warning" style="display:none;"></div>
-
-            <div class="form-group">
-              <label>Pilih Jenis Naskah Dinas (31 Template) <span class="req">*</span></label>
-              <select id="select-letter-template" onchange="onSelectTemplateChange()"></select>
-            </div>
-
-            <div class="form-grid">
-              <div class="form-group">
-                <label>Kode Klasifikasi Arsip <span class="req">*</span></label>
-                <input type="text" id="input-klasifikasi" list="klasifikasi-datalist" placeholder="Ketik kode / uraian..." oninput="onClassificationInput()" />
-                <datalist id="klasifikasi-datalist"></datalist>
-                <small id="klasifikasi-status-hint" style="display:block; margin-top:4px; font-size:11.5px;"></small>
+        <div class="split-editor-layout">
+          <!-- Kolom Kiri: Form & Rich Text MS Word Style Editor -->
+          <div class="editor-form-column">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">1. Pemilihan Template & Metadata Surat</h3>
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetCurrentDocumentForm()">Reset Form</button>
               </div>
-              <div class="form-group">
-                <label>Tanggal Surat <span class="req">*</span></label>
-                <input type="date" id="input-tanggal-surat" onchange="autoGenerateLetterNumber(); updateLivePreview();" />
-              </div>
-            </div>
 
-            <div class="form-grid">
               <div class="form-group">
-                <label>Nomor Surat Otomatis / Manual <span class="req">*</span></label>
-                <div style="display:flex; gap:6px;">
-                  <input type="text" id="input-nomor-surat" oninput="checkDuplicateNumberWarning(); updateLivePreview();" />
-                  <button type="button" class="btn btn-outline btn-sm" onclick="autoGenerateLetterNumber(true)" title="Buat Ulang Nomor Otomatis">↻</button>
+                <label>Pilih Jenis / Template Naskah Dinas <span class="req">*</span></label>
+                <select id="select-letter-template" onchange="onSelectTemplateChange()"></select>
+                <div id="template-font-badge" style="margin-top:6px; font-size:11.5px; font-weight:600; color:var(--navy-800); background:var(--navy-100); padding:4px 8px; border-radius:4px; display:inline-block;"></div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Kode Klasifikasi Arsip <span class="req">*</span></label>
+                  <input type="text" id="input-klasifikasi" list="klasifikasi-datalist" placeholder="Contoh: 000.1.5" oninput="onClassificationInput()" />
+                  <datalist id="klasifikasi-datalist"></datalist>
+                  <small id="klasifikasi-status-hint" style="font-size:11px; color:var(--slate-500);"></small>
+                </div>
+
+                <div class="form-group">
+                  <label>Tanggal Surat <span class="req">*</span></label>
+                  <input type="date" id="input-tanggal-surat" onchange="autoGenerateLetterNumber(); updateLivePreview();" />
                 </div>
               </div>
+
+              <div class="form-group">
+                <label>Nomor Surat Otomatis / Manual <span class="req">*</span></label>
+                <div style="display:flex; gap:8px;">
+                  <input type="text" id="input-nomor-surat" oninput="checkDuplicateNumberWarning(); updateLivePreview();" />
+                  <button type="button" class="btn btn-outline btn-sm" onclick="autoGenerateLetterNumber(true)" title="Generate ulang nomor urut">🔄</button>
+                </div>
+              </div>
+
+              <div id="duplicate-number-warning" class="alert-box alert-warning" style="display:none;"></div>
+
               <div class="form-group">
                 <label>Pejabat Penandatangan <span class="req">*</span></label>
                 <select id="select-signatory" onchange="updateLivePreview()"></select>
               </div>
-            </div>
 
-            <!-- PANEL TUJUAN BANYAK (> 5 OTOMATIS HALAMAN LAMPIRAN BARU) -->
-            <div class="card" style="background:#f8fafc; border:1px solid #cbd5e1; padding:13px 15px; margin-bottom:14px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-                <label style="margin:0; font-size:13px; font-weight:700; color:#0f2342;">
-                  📋 Daftar Tujuan Surat Banyak <span id="multi-recipient-counter" class="badge badge-navy" style="margin-left:6px;">0 Tujuan</span>
-                </label>
-                <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                  <button type="button" class="btn btn-outline btn-sm" onclick="presetKadesTangen()" title="Isi otomatis 7 Kepala Desa se-Kecamatan Tangen">+ 7 Kades Tangen</button>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="presetForkopimcamTangen()" title="Isi otomatis 6 Unsur Forkopimcam & Instansi">+ 6 Forkopimcam</button>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="clearMultiRecipients()" style="color:#dc2626;">Kosongkan</button>
+              <hr style="border:none; border-top:1px solid var(--slate-200); margin:14px 0;" />
+              <h4 style="margin:0 0 10px; font-size:14px; color:var(--navy-900);">2. Pengisian Variabel & Isi Naskah Dinas (Editor Gaya MS Word)</h4>
+
+              <!-- FITUR DAFTAR TUJUAN > 5 OTOMATIS LAMPIRAN HALAMAN BARU -->
+              <div class="multi-recipient-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                  <label style="margin:0; font-size:12.5px; font-weight:700; color:var(--navy-900);">
+                    📋 Daftar Tujuan Surat Banyak (Opsional — Otomatis Halaman Lampiran jika &gt; 5 Tujuan)
+                  </label>
+                  <span id="multi-recipient-counter" class="badge badge-navy">0 Tujuan</span>
                 </div>
+                <div style="font-size:11.5px; color:var(--slate-700); margin-bottom:8px;" id="multi-recipient-hint">
+                  Kosongkan jika tujuan hanya 1 pihak. Jika diisi <b>1–5 tujuan</b> ditampilkan langsung pada bagian Kepada Yth.; jika <b>lebih dari 5 tujuan (&gt; 5)</b> otomatis menjadi <b>"Daftar Terlampir"</b> dan membuat <b>Halaman Lampiran Baru</b>.
+                </div>
+                <div style="display:flex; gap:6px; margin-bottom:6px;">
+                  <input type="text" id="input-add-recipient" placeholder="Ketik nama jabatan tujuan lalu klik Tambah (misal: Kepala Desa Katelan)" onkeydown="if(event.key==='Enter'){event.preventDefault();addSingleRecipient();}" />
+                  <button type="button" class="btn btn-primary btn-sm" onclick="addSingleRecipient()">+ Tambah</button>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="presetKadesTangen()">+ Isi 7 Kepala Desa Kec. Tangen</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="presetForkopimcamTangen()">+ Isi 6 Forkopimcam & UPTD Tangen</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="clearMultiRecipients()">Kosongkan</button>
+                </div>
+                <textarea id="textarea-bulk-recipients" rows="3" placeholder="Atau tempel (paste) daftar tujuan per baris di sini..." oninput="syncBulkRecipientsToList()" style="font-size:12px;"></textarea>
+                <div class="recipient-chip-list" id="recipient-chips-container"></div>
               </div>
-              <div style="display:flex; gap:6px; margin-bottom:6px;">
-                <input type="text" id="input-add-recipient" placeholder="Ketik nama jabatan tujuan lalu tekan Enter atau klik + Tambah..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addSingleRecipient();}" />
-                <button type="button" class="btn btn-primary btn-sm" onclick="addSingleRecipient()" style="white-space:nowrap;">+ Tambah</button>
+
+              <div id="dynamic-fields-container"></div>
+
+              <div class="form-group">
+                <label>Tembusan (Opsional — Gunakan list bernomor)</label>
+                <textarea id="ck-target-tembusan"></textarea>
               </div>
-              <details style="font-size:12px; color:#475569;">
-                <summary style="cursor:pointer; font-weight:600; color:#1b365d;">Atau tempel banyak tujuan sekaligus (1 tujuan per baris)</summary>
-                <textarea id="textarea-bulk-recipients" rows="4" placeholder="Contoh:&#10;1. Kepala Desa Katelan&#10;2. Kepala Desa Sigit&#10;3. Kepala Desa Ngrombo&#10;4. Kepala Desa Denanyar&#10;5. Kepala Desa Dukuh&#10;6. Kepala Desa Galeh&#10;7. Kepala Desa Jekawal" style="margin-top:6px; font-size:12.5px;" oninput="syncBulkRecipientsToList()"></textarea>
-              </details>
-              <div id="recipient-chips-container" class="recipient-chip-list"></div>
-              <small id="multi-recipient-hint" style="display:block; margin-top:6px; font-size:11.5px; color:#475569;">
-                Kosongkan jika tujuan hanya 1 pihak. Jika diisi <b>1–5 tujuan</b> ditampilkan langsung pada bagian Kepada Yth.; jika <b>lebih dari 5 tujuan (&gt; 5)</b> otomatis menjadi <b>"Daftar Terlampir"</b> dan membuat <b>Halaman Lampiran Baru</b>.
-              </small>
-            </div>
 
-            <!-- FIELD DINAMIS PER TEMPLATE -->
-            <div id="dynamic-fields-container"></div>
+              <div id="unresolved-placeholder-alert" class="alert-box alert-warning" style="display:none;"></div>
 
-            <!-- TEMBUSAN -->
-            <div class="form-group">
-              <label>Tembusan (Opsional)</label>
-              <textarea id="ck-target-tembusan"></textarea>
-            </div>
-
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px solid var(--slate-200);">
-              <button class="btn btn-outline" onclick="saveDocument('DRAFT')">💾 Simpan Draft</button>
-              <button class="btn btn-primary" onclick="saveDocument('FINAL')">✅ Simpan Dokumen</button>
-              <button class="btn btn-gold" onclick="printOrPdfDocument()">🖨️ Cetak / Simpan PDF</button>
-              <button class="btn btn-success" onclick="exportToWordDoc()">📄 Unduh Word (.doc)</button>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; padding-top:14px; border-top:1px solid var(--slate-200);">
+                <button type="button" class="btn btn-outline" onclick="saveDocument('DRAFT')">💾 Simpan Draft</button>
+                <button type="button" class="btn btn-success" onclick="saveDocument('FINAL')">✅ Simpan Final</button>
+                <button type="button" class="btn btn-primary" onclick="printOrPdfDocument()">🖨️ Cetak / PDF</button>
+                <button type="button" class="btn btn-gold" onclick="exportToWordDoc()">📄 Unduh Word (.doc)</button>
+              </div>
             </div>
           </div>
 
-          <!-- KANAN: LIVE PREVIEW KERTAS A4 -->
-          <div>
-            <div class="card" style="padding:12px 16px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:13px; font-weight:700; color:var(--navy-900);">Pratinjau Dokumen A4 (Bookman Old Style 12pt)</span>
+          <!-- Kolom Kanan: Live A4 Paper Preview -->
+          <div class="preview-pane-wrapper">
+            <div class="preview-toolbar">
+              <span><strong>Pratinjau Dokumen Resmi (Kertas A4)</strong></span>
               <div style="display:flex; align-items:center; gap:8px;">
-                <label style="font-size:12px; color:var(--slate-500);">Zoom:</label>
-                <select id="preview-zoom" style="width:auto; padding:4px 8px; font-size:12px;" onchange="applyPreviewZoom()">
-                  <option value="0.72">72%</option>
+                <label for="preview-zoom">Zoom:</label>
+                <select id="preview-zoom" onchange="applyPreviewZoom()" style="width:auto; padding:3px 6px; font-size:12px;">
+                  <option value="0.65">65%</option>
+                  <option value="0.75">75%</option>
                   <option value="0.85" selected>85%</option>
                   <option value="1">100%</option>
                 </select>
               </div>
             </div>
-            <div class="preview-stage">
-              <div id="a4-document-preview" class="a4-paper"></div>
-            </div>
+            <div id="a4-document-preview" class="a4-paper"></div>
           </div>
         </div>
       </section>
 
-      <!-- 3. SEMUA TEMPLATE (31 KATALOG) -->
+      <!-- 3. SEMUA TEMPLATE -->
       <section id="view-semua-template" class="view-section">
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">Katalog 31 Template Naskah Dinas Resmi</h3>
+            <h3 class="card-title">Katalog Lengkap 31 Template Naskah Dinas</h3>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <select id="filter-template-category" style="width:auto;" onchange="renderAllTemplates()">
+              <select id="filter-template-category" onchange="renderAllTemplates()" style="width:auto;">
                 <option value="ALL">Semua Kategori (31)</option>
-                <option value="KORESPONDENSI">A. Naskah Dinas Korespondensi (8)</option>
-                <option value="PENUGASAN">B. Naskah Dinas Penugasan (3)</option>
-                <option value="KHUSUS">C. Naskah Dinas Khusus (9)</option>
-                <option value="KECAMATAN">D. Administrasi Kecamatan (11)</option>
+                <option value="KORESPONDENSI">Naskah Korespondensi (8)</option>
+                <option value="PENUGASAN">Penugasan & Perjalanan Dinas (3)</option>
+                <option value="KHUSUS">Naskah Dinas Khusus (9)</option>
+                <option value="KECAMATAN">Administrasi Wilayah Kecamatan (11)</option>
               </select>
-              <input type="text" id="search-template-input" placeholder="Cari jenis surat..." style="width:220px;" oninput="renderAllTemplates()" />
+              <input type="text" id="search-template-input" placeholder="Cari nama template..." style="width:220px;" oninput="renderAllTemplates()" />
             </div>
           </div>
           <div class="template-grid" id="all-templates-grid"></div>
@@ -840,22 +1073,23 @@
       <section id="view-editor-template" class="view-section">
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">Editor Template Visual (Gaya Microsoft Word — Tanpa CKEditor)</h3>
+            <h3 class="card-title">Editor Template Visual (Gaya Microsoft Word)</h3>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button class="btn btn-outline btn-sm" onclick="createNewBlankTemplate()">+ Template Baru</button>
-              <button class="btn btn-outline btn-sm" onclick="duplicateSelectedTemplate()">Duplikasi</button>
-              <button class="btn btn-outline btn-sm" onclick="exportSingleTemplateJson()">Ekspor JSON</button>
-              <label class="btn btn-outline btn-sm" style="cursor:pointer;">
-                Impor JSON <input type="file" accept=".json" style="display:none;" onchange="importSingleTemplateJson(event)" />
+              <button class="btn btn-outline btn-sm" onclick="duplicateSelectedTemplate()">📋 Duplikasi</button>
+              <button class="btn btn-outline btn-sm" onclick="exportSingleTemplateJson()">⬇️ Ekspor JSON</button>
+              <label class="btn btn-outline btn-sm" style="margin:0; cursor:pointer;">
+                ⬆️ Impor JSON
+                <input type="file" accept=".json" style="display:none;" onchange="importSingleTemplateJson(event)" />
               </label>
-              <button class="btn btn-danger btn-sm" onclick="deleteSelectedTemplate()">Hapus</button>
-              <button class="btn btn-primary btn-sm" onclick="saveVisualTemplate()">💾 Simpan Template</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteSelectedTemplate()">🗑️ Hapus</button>
+              <button class="btn btn-success btn-sm" onclick="saveVisualTemplate()">💾 Simpan Perubahan Template</button>
             </div>
           </div>
 
           <div class="form-grid">
             <div class="form-group">
-              <label>Pilih Template yang Diedit</label>
+              <label>Pilih Template untuk Diedit</label>
               <select id="vte-select-template" onchange="loadTemplateIntoVisualEditor()"></select>
             </div>
             <div class="form-group">
@@ -865,10 +1099,11 @@
             <div class="form-group">
               <label>Kategori</label>
               <select id="vte-tpl-category">
-                <option value="KORESPONDENSI">KORESPONDENSI</option>
-                <option value="PENUGASAN">PENUGASAN</option>
-                <option value="KHUSUS">KHUSUS</option>
-                <option value="KECAMATAN">KECAMATAN</option>
+                <option value="KORESPONDENSI">KORESPONDENSI (Arial 12pt)</option>
+                <option value="PENUGASAN">PENUGASAN (Arial 12pt)</option>
+                <option value="KHUSUS">KHUSUS (Arial 12pt)</option>
+                <option value="KECAMATAN">KECAMATAN (Arial 12pt)</option>
+                <option value="REGULASI">PENGATURAN / PENETAPAN / SK (Bookman Old Style 12pt)</option>
               </select>
             </div>
             <div class="form-group">
@@ -879,43 +1114,37 @@
 
           <div class="form-grid">
             <div class="form-group">
-              <label>Orientasi Halaman</label>
+              <label>Orientasi Kertas</label>
               <select id="vte-tpl-orientation">
-                <option value="portrait">Portrait (Berdiri)</option>
+                <option value="portrait">Portrait (Tegak)</option>
                 <option value="landscape">Landscape (Mendatar)</option>
               </select>
             </div>
             <div class="form-group">
-              <label>Tampilkan Kop Surat Instansi?</label>
+              <label>Tampilkan Kop Surat Resmi</label>
               <select id="vte-tpl-usekop">
                 <option value="true">Ya, Gunakan Kop Surat Kecamatan</option>
-                <option value="false">Tidak, Tanpa Kop Surat</option>
+                <option value="false">Tidak (Tanpa Kop Surat)</option>
               </select>
             </div>
             <div class="form-group">
-              <label>Margin Atas & Bawah (mm)</label>
-              <div style="display:flex; gap:6px;">
-                <input type="number" id="vte-margin-top" value="20" />
-                <input type="number" id="vte-margin-bottom" value="20" />
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Margin Kiri & Kanan (mm)</label>
-              <div style="display:flex; gap:6px;">
-                <input type="number" id="vte-margin-left" value="25" />
-                <input type="number" id="vte-margin-right" value="20" />
+              <label>Margin Atas / Bawah / Kiri / Kanan (mm)</label>
+              <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px;">
+                <input type="number" id="vte-margin-top" value="20" title="Atas (mm)" />
+                <input type="number" id="vte-margin-bottom" value="20" title="Bawah (mm)" />
+                <input type="number" id="vte-margin-left" value="25" title="Kiri (mm)" />
+                <input type="number" id="vte-margin-right" value="20" title="Kanan (mm)" />
               </div>
             </div>
           </div>
 
-          <div style="margin-bottom:10px; background:var(--slate-50); padding:10px; border-radius:8px; border:1px solid var(--slate-200);">
-            <strong style="font-size:12px; color:var(--slate-700);">Klik Variabel Placeholder untuk Menyisipkan ke Posisi Kursor Dokumen:</strong>
-            <div id="vte-placeholder-list" style="margin-top:5px;"></div>
-          </div>
-
-          <!-- EDITOR MS WORD UNTUK BADAN TEMPLATE -->
           <div class="form-group">
-            <label>Desain Visual Badan Template (Lembar Kerja A4 Gaya Microsoft Word)</label>
+            <label>Sisipkan Token Variabel Otomatis (Klik untuk menyisipkan ke posisi kursor di lembar kerja):</label>
+            <div id="vte-placeholder-list" style="background:var(--slate-50); padding:8px; border-radius:6px; border:1px solid var(--slate-200);"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Lembar Kerja Visual Template Surat (Gaya Microsoft Word A4):</label>
             <div id="vte-word-editor-mount"></div>
           </div>
         </div>
@@ -925,47 +1154,58 @@
       <section id="view-kode-klasifikasi" class="view-section">
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">Database Kode Klasifikasi Arsip (Perbup Sragen No. 43 Tahun 2023)</h3>
+            <h3 class="card-title">Daftar Kode Klasifikasi Arsip (Perbup Sragen No. 43 Tahun 2023)</h3>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-outline btn-sm" onclick="exportClassificationsCsv()">Ekspor CSV</button>
-              <label class="btn btn-outline btn-sm admin-action" style="cursor:pointer;">
-                Impor CSV <input type="file" accept=".csv" style="display:none;" onchange="importClassificationsCsv(event)" />
+              <button class="btn btn-outline btn-sm" onclick="exportClassificationsCsv()">⬇️ Ekspor CSV</button>
+              <label class="btn btn-outline btn-sm admin-action" style="margin:0; cursor:pointer;">
+                ⬆️ Impor CSV
+                <input type="file" accept=".csv" style="display:none;" onchange="importClassificationsCsv(event)" />
               </label>
             </div>
           </div>
 
-          <div class="card admin-action" style="background:var(--slate-50); padding:14px;">
-            <strong style="font-size:13px; display:block; margin-bottom:8px;">Tambah Kode Klasifikasi Baru</strong>
-            <div class="form-grid">
-              <input type="text" id="new-cls-code" placeholder="Nomor Kode (misal: 400.14.1.1)" />
-              <input type="text" id="new-cls-title" placeholder="Uraian / Nama Klasifikasi" />
-              <input type="text" id="new-cls-source" value="Perbup Sragen No. 43 Tahun 2023" placeholder="Sumber Peraturan" />
-              <select id="new-cls-status">
-                <option value="VERIFIED">Terverifikasi Resmi</option>
-                <option value="UNVERIFIED">Belum Diverifikasi</option>
-              </select>
+          <div class="form-grid admin-action" style="background:var(--slate-50); padding:12px; border-radius:8px; margin-bottom:14px;">
+            <div class="form-group" style="margin:0;">
+              <label>Nomor Kode</label>
+              <input type="text" id="new-cls-code" placeholder="Contoh: 400.3.5" />
             </div>
-            <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="addClassificationCode()">+ Simpan Kode Klasifikasi</button>
+            <div class="form-group" style="margin:0;">
+              <label>Uraian / Nama Klasifikasi</label>
+              <input type="text" id="new-cls-title" placeholder="Contoh: Pendidikan Dasar dan Menengah" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label>Dasar Regulasi</label>
+              <input type="text" id="new-cls-source" value="Perbup Sragen No. 43 Tahun 2023" />
+            </div>
+            <div class="form-group" style="margin:0; display:flex; flex-direction:column; justify-content:flex-end;">
+              <div style="display:flex; gap:6px;">
+                <select id="new-cls-status">
+                  <option value="VERIFIED">Terverifikasi</option>
+                  <option value="UNVERIFIED">Belum Diverifikasi</option>
+                </select>
+                <button class="btn btn-primary" onclick="addClassificationCode()">+ Tambah</button>
+              </div>
+            </div>
           </div>
 
-          <div style="display:flex; gap:10px; margin-bottom:12px;">
-            <input type="text" id="search-cls-input" placeholder="Cari kode atau uraian klasifikasi..." oninput="renderClassificationsTable()" />
-            <select id="filter-cls-status" style="width:220px;" onchange="renderClassificationsTable()">
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <input type="text" id="search-cls-input" placeholder="Cari nomor kode atau uraian klasifikasi..." oninput="renderClassificationsTable()" style="max-width:340px;" />
+            <select id="filter-cls-status" onchange="renderClassificationsTable()" style="max-width:200px;">
               <option value="ALL">Semua Status</option>
               <option value="VERIFIED">Terverifikasi Resmi</option>
               <option value="UNVERIFIED">Belum Diverifikasi</option>
             </select>
           </div>
 
-          <div class="table-wrap">
+          <div style="overflow-x:auto;">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th style="width:140px;">Kode</th>
+                  <th style="width:130px;">Kode</th>
                   <th>Uraian Klasifikasi</th>
                   <th>Sumber Regulasi</th>
-                  <th>Status</th>
-                  <th style="width:150px;">Aksi</th>
+                  <th style="width:155px;">Status</th>
+                  <th style="width:130px;">Aksi</th>
                 </tr>
               </thead>
               <tbody id="classifications-tbody"></tbody>
@@ -978,17 +1218,16 @@
       <section id="view-draft-surat" class="view-section">
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">Daftar Draft Surat Tersimpan</h3>
-            <button class="btn btn-primary btn-sm" onclick="navigateTo('buat-surat')">+ Buat Surat Baru</button>
+            <h3 class="card-title">Draft Surat Tersimpan (Belum Final)</h3>
           </div>
-          <div class="table-wrap">
+          <div style="overflow-x:auto;">
             <table class="data-table">
               <thead>
                 <tr>
                   <th>Terakhir Diubah</th>
-                  <th>Jenis Surat</th>
+                  <th>Jenis Naskah</th>
                   <th>Nomor Sementara</th>
-                  <th>Perihal / Judul</th>
+                  <th>Perihal</th>
                   <th>Aksi</th>
                 </tr>
               </thead>
@@ -1002,16 +1241,16 @@
       <section id="view-riwayat-dokumen" class="view-section">
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">Riwayat Dokumen Resmi Selesai</h3>
-            <input type="text" id="history-search" placeholder="Cari nomor atau perihal..." style="max-width:260px;" oninput="renderHistoryTable()" />
+            <h3 class="card-title">Riwayat Dokumen Naskah Dinas Resmi</h3>
+            <input type="text" id="history-search" placeholder="Filter nomor atau perihal..." style="max-width:260px;" oninput="renderHistoryTable()" />
           </div>
-          <div class="table-wrap">
+          <div style="overflow-x:auto;">
             <table class="data-table">
               <thead>
                 <tr>
                   <th>Tanggal Surat</th>
-                  <th>Nomor Resmi</th>
-                  <th>Kode</th>
+                  <th>Nomor Surat</th>
+                  <th>Klasifikasi</th>
                   <th>Jenis Naskah</th>
                   <th>Perihal</th>
                   <th>Aksi</th>
@@ -1023,129 +1262,178 @@
         </div>
       </section>
 
-      <!-- 8. PENGATURAN IDENTITAS & KOP SURAT (TANPA TELEPON) -->
+      <!-- 8. PENGATURAN IDENTITAS & KOP SURAT -->
       <section id="view-pengaturan-identitas" class="view-section">
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">Pengaturan Identitas Instansi, Logo & Kop Surat Resmi</h3>
-            <button class="btn btn-primary btn-sm" onclick="saveInstitutionSettings()">💾 Simpan Pengaturan</button>
+            <h3 class="card-title">Pengaturan Identitas Instansi & Kop Surat Kecamatan Tangen</h3>
+            <button class="btn btn-success" onclick="saveInstitutionSettings()">💾 Simpan Pengaturan Identitas</button>
           </div>
 
           <div class="form-grid">
             <div class="form-group">
-              <label>Baris 1 Kop (Pemerintah Daerah)</label>
+              <label>Nama Pemerintah Daerah (Baris 1 Kop)</label>
               <input type="text" id="set-province" oninput="renderKopSettingsPreview()" />
             </div>
             <div class="form-group">
-              <label>Baris 2 Kop (Perangkat Daerah / Kecamatan)</label>
+              <label>Nama Perangkat Daerah / Kecamatan (Baris 2 Kop)</label>
               <input type="text" id="set-district" oninput="renderKopSettingsPreview()" />
             </div>
-          </div>
-
-          <div class="form-grid">
             <div class="form-group">
-              <label>Alamat Kantor</label>
+              <label>Alamat Kantor Lengkap</label>
               <input type="text" id="set-address" oninput="renderKopSettingsPreview()" />
             </div>
             <div class="form-group">
               <label>Kode Pos</label>
               <input type="text" id="set-postal" oninput="renderKopSettingsPreview()" />
             </div>
-          </div>
-
-          <div class="form-grid">
             <div class="form-group">
-              <label>Pos-el / Email Resmi</label>
+              <label>Pos-el (Email Resmi)</label>
               <input type="text" id="set-email" oninput="renderKopSettingsPreview()" />
             </div>
             <div class="form-group">
-              <label>Laman / Website</label>
+              <label>Laman (Website Resmi)</label>
               <input type="text" id="set-website" oninput="renderKopSettingsPreview()" />
             </div>
             <div class="form-group">
-              <label>Tempat Penetapan Surat</label>
+              <label>Tempat Penetapan Surat (Titimangsa)</label>
               <input type="text" id="set-city" />
+            </div>
+            <div class="form-group">
+              <label>Gaya Garis Bawah Kop Surat</label>
+              <select id="set-kop-border" onchange="renderKopSettingsPreview()">
+                <option value="DOUBLE">Garis Ganda Tebal-Tipis (Standar Pemda)</option>
+                <option value="SINGLE">Garis Tunggal Tebal</option>
+              </select>
             </div>
           </div>
 
           <div class="form-grid">
             <div class="form-group">
-              <label>Unggah Logo Kiri (Lambang Kabupaten Sragen)</label>
+              <label>Unggah Logo Daerah (Kiri Kop)</label>
               <input type="file" accept="image/*" onchange="handleLogoUpload(event, 'left')" />
             </div>
             <div class="form-group">
-              <label>Unggah Logo Kanan (Opsional)</label>
-              <div style="display:flex; gap:6px;">
+              <label>Unggah Logo Tambahan (Kanan Kop - Opsional)</label>
+              <div style="display:flex; gap:8px;">
                 <input type="file" accept="image/*" onchange="handleLogoUpload(event, 'right')" />
-                <button class="btn btn-outline btn-sm" onclick="clearRightLogo()">Hapus</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="clearRightLogo()">Hapus</button>
               </div>
             </div>
             <div class="form-group">
-              <label>Gaya Garis Bawah Kop</label>
-              <select id="set-kop-border" onchange="renderKopSettingsPreview()">
-                <option value="DOUBLE">Garis Ganda (Tebal-Tipis Resmi)</option>
-                <option value="SINGLE">Garis Tunggal</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Lebar Logo (px)</label>
-              <input type="number" id="set-left-logo-width" min="40" max="130" value="72" oninput="renderKopSettingsPreview()" />
+              <label>Lebar Logo Kop (px)</label>
+              <input type="number" id="set-left-logo-width" value="72" oninput="renderKopSettingsPreview()" />
             </div>
           </div>
 
-          <div style="margin:14px 0;">
-            <strong style="font-size:13px;">Pratinjau Kop Surat:</strong>
-            <div id="kop-settings-preview-box" style="border:1px solid var(--slate-300); padding:16px; background:#fff; margin-top:6px; font-family:'Bookman Old Style',serif;"></div>
+          <div class="form-group">
+            <label>Pratinjau Kop Surat:</label>
+            <div id="kop-settings-preview-box" style="border:1px solid var(--slate-300); padding:16px; background:#fff; color:#000; font-family:Arial, Helvetica, sans-serif;"></div>
           </div>
 
           <hr style="border:none; border-top:1px solid var(--slate-200); margin:18px 0;" />
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <strong style="font-size:14px;">Daftar Pejabat Penandatangan</strong>
-            <button class="btn btn-outline btn-sm" onclick="addSignatoryRow()">+ Tambah Pejabat</button>
+
+          <div class="card-header">
+            <h3 class="card-title">Daftar Pejabat Penandatangan (Camat / Sekcam / a.n. / Plt.)</h3>
+            <button type="button" class="btn btn-primary btn-sm" onclick="addSignatoryRow()">+ Tambah Pejabat</button>
           </div>
           <div id="signatories-list-editor"></div>
         </div>
       </section>
 
-      <!-- 9. PENGATURAN PENOMORAN -->
+      <!-- 9. PENGATURAN PENOMORAN OTOMATIS -->
       <section id="view-pengaturan-penomoran" class="view-section">
-        <div class="card" style="max-width:760px;">
+        <div class="card">
           <div class="card-header">
-            <h3 class="card-title">Pengaturan Format Penomoran Surat Otomatis</h3>
-            <button class="btn btn-primary btn-sm" onclick="saveNumberingConfig()">💾 Simpan Format Nomor</button>
+            <h3 class="card-title">Konfigurasi Penomoran Naskah Dinas Otomatis</h3>
+            <button class="btn btn-success" onclick="saveNumberingConfig()">💾 Simpan Format Nomor</button>
+          </div>
+
+          <div class="alert-box alert-info">
+            Token variabel yang tersedia: <code>{KLASIFIKASI}</code>, <code>{SEQ}</code> (Nomor Urut), <code>{UNIT}</code> (Kode Perangkat Daerah/Kecamatan), <code>{ROMAWI_BULAN}</code>, <code>{BULAN}</code>, <code>{TAHUN}</code>.
           </div>
 
           <div class="form-grid">
             <div class="form-group">
               <label>Pola Format Nomor Surat</label>
               <input type="text" id="num-format-pattern" />
-              <small style="color:var(--slate-500); display:block; margin-top:4px;">
-                Variabel: <code>{KLASIFIKASI}</code>, <code>{SEQ}</code>, <code>{UNIT}</code>, <code>{ROMAWI_BULAN}</code>, <code>{BULAN}</code>, <code>{TAHUN}</code>.
-              </small>
             </div>
             <div class="form-group">
-              <label>Kode Unit Organisasi (Kecamatan Tangen)</label>
-              <input type="text" id="num-unit-code" placeholder="Misal: 418.18" />
+              <label>Kode Unit / Kecamatan Tangen</label>
+              <input type="text" id="num-unit-code" />
             </div>
             <div class="form-group">
               <label>Nomor Urut Berikutnya</label>
               <input type="number" id="num-next-seq" min="1" />
             </div>
             <div class="form-group">
-              <label>Jumlah Digit Nomor Urut</label>
+              <label>Jumlah Digit Nomor Urut (Padding Nol)</label>
               <select id="num-seq-digits">
-                <option value="1">1 Digit (1, 2, ...)</option>
+                <option value="1">Tanpa Nol Depan (1, 2, ...)</option>
                 <option value="3">3 Digit (001, 002, ...)</option>
                 <option value="4">4 Digit (0001, 0002, ...)</option>
               </select>
             </div>
             <div class="form-group">
-              <label>Reset Nomor Urut Otomatis Tiap Tahun Baru?</label>
+              <label>Reset Nomor Urut Saat Berganti Tahun</label>
               <select id="num-reset-yearly">
-                <option value="true">Ya, Reset ke 1 saat Tahun Berganti</option>
+                <option value="true">Ya, Reset ke 1 Setiap Tahun Baru</option>
                 <option value="false">Tidak, Lanjutkan Terus</option>
               </select>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9B. MANAJEMEN AKUN PENGGUNA & ROLE (ADMIN ONLY) -->
+      <section id="view-manajemen-akun" class="view-section">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Manajemen Akun Login & Hak Akses (Role Admin & User)</h3>
+          </div>
+          <div class="alert-box alert-info">
+            <strong>Pembagian Hak Akses:</strong><br/>
+            • <b>Role ADMIN:</b> Akses penuh ke seluruh fitur (Buat Surat, Editor Template MS Word, Identitas & Kop Surat, Penomoran Otomatis, Manajemen Akun, Kode Klasifikasi, dan Reset Data).<br/>
+            • <b>Role USER:</b> Fokus operasional persuratan (Dashboard, Buat Surat, Katalog 31 Template, Draft Surat, Riwayat Dokumen, Lihat Klasifikasi & Regulasi, Backup Data). Tidak dapat mengubah Kop Surat, Struktur Template, maupun Akun.
+          </div>
+
+          <div class="form-grid" style="background:var(--slate-50); padding:14px; border-radius:8px; margin-bottom:16px; border:1px solid var(--slate-200);">
+            <div class="form-group" style="margin:0;">
+              <label>Nama Lengkap / Jabatan</label>
+              <input type="text" id="new-acc-fullname" placeholder="Contoh: Staf Pelayanan Kecamatan" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label>Username Login</label>
+              <input type="text" id="new-acc-username" placeholder="Contoh: staf_pelayanan" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label>Kata Sandi (Password)</label>
+              <input type="text" id="new-acc-password" placeholder="Minimal 6 karakter" />
+            </div>
+            <div class="form-group" style="margin:0; display:flex; flex-direction:column; justify-content:flex-end;">
+              <div style="display:flex; gap:6px;">
+                <select id="new-acc-role">
+                  <option value="USER">USER (Staf / Operator)</option>
+                  <option value="ADMIN">ADMIN (Administrator)</option>
+                </select>
+                <button type="button" class="btn btn-primary" onclick="addUserAccount()">+ Tambah Akun</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Nama Lengkap / Jabatan</th>
+                  <th>Username</th>
+                  <th>Role / Hak Akses</th>
+                  <th>Kata Sandi</th>
+                  <th style="width:170px;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="accounts-tbody"></tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -1154,18 +1442,18 @@
       <section id="view-referensi-regulasi" class="view-section">
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">Referensi Regulasi Tata Naskah Dinas & Kode Klasifikasi Arsip</h3>
-            <button class="btn btn-outline btn-sm admin-action" onclick="promptAddRegulation()">+ Tambah Referensi</button>
+            <h3 class="card-title">Daftar Regulasi Tata Naskah Dinas & Kearsipan</h3>
+            <button class="btn btn-primary btn-sm admin-action" onclick="promptAddRegulation()">+ Tambah Regulasi</button>
           </div>
-          <div class="table-wrap">
+          <div style="overflow-x:auto;">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Nama, Nomor & Tahun Peraturan</th>
-                  <th>Tentang / Judul & Substansi</th>
+                  <th>Regulasi</th>
+                  <th>Tentang / Ruang Lingkup</th>
                   <th>Status</th>
-                  <th>Sumber Resmi & Tgl Periksa</th>
-                  <th>Tautan</th>
+                  <th>Sumber & Tanggal Periksa</th>
+                  <th>Tautan JDIH</th>
                 </tr>
               </thead>
               <tbody id="regulations-tbody"></tbody>
@@ -1176,15 +1464,17 @@
 
       <!-- 11. BACKUP & RESTORE -->
       <section id="view-backup-restore" class="view-section">
-        <div class="card" style="max-width:760px;">
-          <div class="card-header"><h3 class="card-title">Backup & Restore Seluruh Data Aplikasi</h3></div>
-          <div class="alert-banner alert-warning">
-            <strong>Peringatan Penyimpanan Lokal:</strong> Seluruh data surat, template kustom, kode klasifikasi, dan konfigurasi tersimpan secara lokal di browser komputer ini. Unduh file backup secara berkala.
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Backup & Restore Data Lokal (100% Browser Storage)</h3>
           </div>
-          <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px;">
+          <p style="font-size:13.5px; color:var(--slate-700);">
+            Seluruh data surat, template kustom, pengaturan kop surat, dan riwayat dokumen disimpan secara lokal pada <strong>IndexedDB browser</strong> perangkat ini. Lakukan ekspor JSON secara berkala sebagai cadangan atau untuk dipindahkan ke komputer kantor lain.
+          </p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;">
             <button class="btn btn-primary" onclick="downloadFullBackupJson()">⬇️ Unduh Backup Lengkap (.JSON)</button>
-            <label class="btn btn-gold" style="cursor:pointer;">
-              ⬆️ Restore Data dari File Backup (.JSON)
+            <label class="btn btn-success" style="margin:0; cursor:pointer;">
+              ⬆️ Pulihkan Data dari File Backup (.JSON)
               <input type="file" accept=".json" style="display:none;" onchange="restoreFullBackupFromFile(event)" />
             </label>
             <button class="btn btn-danger admin-action" onclick="factoryResetDatabase()">⚠️ Reset ke Pengaturan Awal</button>
@@ -1195,231 +1485,326 @@
     </main>
   </div>
 
+  <!-- ================= APPLICATION JAVASCRIPT ================= -->
   <script>
     /* =========================================================================
-       1. KONFIGURASI DATABASE LOKAL (INDEXEDDB v5) & INSTANCE CKEDITOR 5 CLASSIC
+       1. KONFIGURASI DATABASE LOKAL (INDEXEDDB) & STATE APLIKASI
        ========================================================================= */
-    const DB_NAME = 'SIPSuratTangenSragenDB_v5';
+    const DB_NAME = 'SIP_SURAT_TANGEN_SRAGEN_DB';
     const DB_VERSION = 1;
     let dbInstance = null;
-    let activeCkEditors = {};
-    let vteCkEditor = null;
+
+    const DEFAULT_ACCOUNTS = [
+      {
+        id: 'acc-admin-1',
+        username: 'admin',
+        password: 'admin123',
+        fullName: 'Administrator Tata Usaha Kec. Tangen',
+        role: 'ADMIN'
+      },
+      {
+        id: 'acc-user-1',
+        username: 'user',
+        password: 'user123',
+        fullName: 'Operator Persuratan Kec. Tangen',
+        role: 'USER'
+      }
+    ];
 
     let appState = {
-      mode: localStorage.getItem('sip_surat_mode') || 'ADMIN',
+      currentUser: JSON.parse(sessionStorage.getItem('sip_surat_current_user') || 'null'),
+      mode: 'USER',
+      accounts: [],
       institution: null,
       numbering: null,
       templates: [],
       classifications: [],
       documents: [],
       regulations: [],
-      editingDocumentId: null,
       activeTemplate: null,
+      editingDocumentId: null,
       multiRecipients: [],
     };
 
-    const PLACEHOLDER_LOGO_SVG =
-      'data:image/svg+xml;utf8,' +
-      encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" viewBox="0 0 84 84">
-          <rect x="3" y="3" width="78" height="78" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="2" stroke-dasharray="4,3"/>
-          <text x="42" y="39" font-family="sans-serif" font-size="10" font-weight="bold" fill="#334155" text-anchor="middle">LOGO</text>
-          <text x="42" y="52" font-family="sans-serif" font-size="9" fill="#64748B" text-anchor="middle">KAB. SRAGEN</text>
-        </svg>`
-      );
+    let activeCkEditors = {};
+    let vteCkEditor = null;
+
+    const DEFAULT_LOGO_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="120" height="140">
+        <path d="M12 12 H108 V78 C108 108 60 130 60 130 C60 130 12 108 12 78 Z" fill="#1b365d" stroke="#c59b27" stroke-width="5"/>
+        <polygon points="60,24 65,38 80,38 68,47 72,61 60,52 48,61 52,47 40,38 55,38" fill="#eab308"/>
+        <rect x="34" y="70" width="52" height="10" rx="3" fill="#ffffff"/>
+        <rect x="42" y="86" width="36" height="8" rx="3" fill="#eab308"/>
+        <text x="60" y="110" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">SRAGEN</text>
+      </svg>
+    `);
 
     const DEFAULT_INSTITUTION = {
-      id: 'default',
+      id: 'institution',
       provinceName: 'PEMERINTAH KABUPATEN SRAGEN',
       districtName: 'KECAMATAN TANGEN',
-      address: 'Jalan Raya Tangen – Galeh Km. 1, Tangen, Sragen',
+      address: 'Jalan Raya Tangen - Galeh Km. 01, Tangen, Sragen',
+      postalCode: '57261',
       email: 'kec.tangen@sragenkab.go.id',
       website: 'https://tangen.sragenkab.go.id',
-      postalCode: '57261',
       cityLocation: 'Tangen',
-      leftLogoBase64: PLACEHOLDER_LOGO_SVG,
+      kopBorderStyle: 'DOUBLE',
+      leftLogoBase64: DEFAULT_LOGO_SVG,
       rightLogoBase64: '',
       leftLogoWidthPx: 72,
-      kopBorderStyle: 'DOUBLE',
       signatories: [
-        { id: 'sig-camat', name: '[NAMA CAMAT TANGEN]', nip: '[NIP CAMAT]', rank: 'Pembina / IV.a', authorityPrefix: 'CAMAT TANGEN' },
-        { id: 'sig-sekcam', name: '[NAMA SEKRETARIS KECAMATAN]', nip: '[NIP SEKCAM]', rank: 'Penata Tingkat I / III.d', authorityPrefix: 'a.n. CAMAT TANGEN\nSekretaris Kecamatan' },
-      ],
+        {
+          id: 'sig-camat',
+          name: '[NAMA CAMAT TANGEN, S.STP., M.Si.]',
+          nip: '[19800101 200001 1 001]',
+          rank: 'Pembina Tingkat I / IV.b',
+          authorityPrefix: 'CAMAT TANGEN'
+        },
+        {
+          id: 'sig-sekcam',
+          name: '[NAMA SEKRETARIS KECAMATAN, S.Sos.]',
+          nip: '[19820202 200501 1 002]',
+          rank: 'Pembina / IV.a',
+          authorityPrefix: 'a.n. CAMAT TANGEN\nSekretaris Kecamatan'
+        },
+        {
+          id: 'sig-plt',
+          name: '[NAMA PEJABAT PLT / PLH]',
+          nip: '[19830303 200604 1 003]',
+          rank: 'Pembina / IV.a',
+          authorityPrefix: 'Plt. CAMAT TANGEN'
+        }
+      ]
     };
 
     const DEFAULT_NUMBERING = {
-      id: 'default',
-      formatPattern: '{KLASIFIKASI}/{SEQ}/{UNIT}/{TAHUN}',
+      id: 'numbering',
+      formatPattern: '{KLASIFIKASI}/{SEQ}/{UNIT}/{ROMAWI_BULAN}/{TAHUN}',
       unitCode: '418.18',
       nextSequence: 1,
       sequenceDigits: 3,
-      currentYear: new Date().getFullYear(),
       resetOnNewYear: true,
+      currentYear: new Date().getFullYear(),
     };
 
     const DEFAULT_REGULATIONS = [
-      { id: 'reg-perbup-42-2023', name: 'Peraturan Bupati Sragen Nomor 42 Tahun 2023', title: 'Tata Naskah Dinas di Lingkungan Pemerintah Daerah (Sebagaimana telah diubah dengan Perbup Nomor 1 Tahun 2024).', status: 'BERLAKU', source: 'JDIH Kab. Sragen / JDIH BPK Jateng', checkedDate: '2026-12-04', url: 'https://jateng.bpk.go.id/matriks-perbandingan-peraturan-bupati-sragen-nomor-42-tahun-2023-tentang-tata-naskah-dinas-di-lingkungan-pemerintah-daerah-sebagaimana-telah-diubah-dengan-peraturan-bupati-sragen-nomor-1-tahun-2024/' },
-      { id: 'reg-perbup-1-2024', name: 'Peraturan Bupati Sragen Nomor 1 Tahun 2024', title: 'Perubahan atas Peraturan Bupati Nomor 42 Tahun 2023 tentang Tata Naskah Dinas di Lingkungan Pemerintah Daerah.', status: 'BERLAKU', source: 'JDIH BPK (peraturan.bpk.go.id)', checkedDate: '2026-12-04', url: 'https://peraturan.bpk.go.id/Details/277283/perbup-kab-sragen-no-1-tahun-2024' },
-      { id: 'reg-perbup-43-2023', name: 'Peraturan Bupati Sragen Nomor 43 Tahun 2023', title: 'Kode Klasifikasi Arsip di Lingkungan Pemerintah Daerah Kabupaten Sragen.', status: 'BERLAKU', source: 'JDIH BPK (peraturan.bpk.go.id)', checkedDate: '2026-12-04', url: 'https://peraturan.bpk.go.id/Download/333092/Perbup%20Kab%20Sragen%20Tahun%202023%20No%2043_ocr.pdf' },
-      { id: 'reg-permendagri-1-2023', name: 'Peraturan Menteri Dalam Negeri Nomor 1 Tahun 2023', title: 'Tata Naskah Dinas di Lingkungan Pemerintah Daerah.', status: 'BERLAKU', source: 'JDIH Kemendagri', checkedDate: '2026-12-04', url: 'https://peraturan.go.id/id/permendagri-no-1-tahun-2023' },
-      { id: 'reg-permendagri-83-2022', name: 'Peraturan Menteri Dalam Negeri Nomor 83 Tahun 2022', title: 'Kode Klasifikasi Arsip di Lingkungan Kementerian Dalam Negeri dan Pemerintah Daerah.', status: 'BERLAKU', source: 'JDIH Kemendagri', checkedDate: '2026-12-04', url: 'https://peraturan.bpk.go.id/Details/244149/permendagri-no-83-tahun-2022' },
+      {
+        id: 'reg-1',
+        name: 'Permendagri Nomor 18 Tahun 2024',
+        title: 'Perubahan atas Permendagri Nomor 1 Tahun 2023 tentang Tata Naskah Dinas di Lingkungan Pemerintah Daerah (Font Arial 12pt untuk Surat Dinas & Bookman Old Style 12pt untuk Pengaturan/Penetapan)',
+        status: 'BERLAKU',
+        source: 'JDIH Kemendagri / Nasional',
+        checkedDate: '2026-12-08',
+        url: 'https://jdih.kemendagri.go.id'
+      },
+      {
+        id: 'reg-2',
+        name: 'Peraturan ANRI Nomor 5 Tahun 2021',
+        title: 'Pedoman Umum Tata Naskah Dinas (Standar Jenis Huruf Arial 12pt & Bookman Old Style 12pt)',
+        status: 'BERLAKU',
+        source: 'JDIH ANRI',
+        checkedDate: '2026-12-08',
+        url: 'https://jdih.anri.go.id'
+      },
+      {
+        id: 'reg-3',
+        name: 'Peraturan Bupati Sragen Nomor 42 Tahun 2023',
+        title: 'Tata Naskah Dinas di Lingkungan Pemerintah Kabupaten Sragen',
+        status: 'BERLAKU',
+        source: 'JDIH Kabupaten Sragen',
+        checkedDate: '2026-12-08',
+        url: 'https://jdih.sragenkab.go.id'
+      },
+      {
+        id: 'reg-4',
+        name: 'Peraturan Bupati Sragen Nomor 43 Tahun 2023',
+        title: 'Klasifikasi Arsip di Lingkungan Pemerintah Kabupaten Sragen',
+        status: 'BERLAKU',
+        source: 'JDIH Kabupaten Sragen',
+        checkedDate: '2026-12-08',
+        url: 'https://jdih.sragenkab.go.id'
+      },
+      {
+        id: 'reg-5',
+        name: 'Permendagri Nomor 83 Tahun 2022',
+        title: 'Kode Klasifikasi Arsip di Lingkungan Kementerian Dalam Negeri dan Pemerintah Daerah',
+        status: 'BERLAKU',
+        source: 'JDIH Kemendagri',
+        checkedDate: '2026-12-08',
+        url: 'https://jdih.kemendagri.go.id'
+      },
+      {
+        id: 'reg-6',
+        name: 'Peraturan Bupati Sragen Nomor 1 Tahun 2024',
+        title: 'Kedudukan, Susunan Organisasi, Tugas dan Fungsi serta Tata Kerja Kecamatan dan Kelurahan Kabupaten Sragen',
+        status: 'BERLAKU',
+        source: 'JDIH Kabupaten Sragen',
+        checkedDate: '2026-12-08',
+        url: 'https://jdih.sragenkab.go.id'
+      }
     ];
 
     const DEFAULT_CLASSIFICATIONS = [
-      { id: 'c-000', code: '000', title: 'UMUM', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
-      { id: 'c-000.1', code: '000.1', title: 'Ketatausahaan dan Kerumahtanggaan', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
-      { id: 'c-000.1.2.3', code: '000.1.2.3', title: 'Perjalanan Dinas Pegawai', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
-      { id: 'c-000.5', code: '000.5', title: 'Kearsipan', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
-      { id: 'c-000.9', code: '000.9', title: 'Penelitian, Pengkajian dan Pengembangan', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
-      { id: 'c-100', code: '100', title: 'PEMERINTAHAN', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
-      { id: 'c-100.2', code: '100.2', title: 'Pemerintah Daerah (Administrasi Pemerintahan & Kecamatan/Desa)', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
-      { id: 'c-100.2.2', code: '100.2.2', title: 'Dekonsentrasi dan Kerjasama', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
-      { id: 'c-200', code: '200', title: 'POLITIK', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
-      { id: 'c-300', code: '300', title: 'KEAMANAN DAN KETERTIBAN (Trantibum & Linmas)', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
-      { id: 'c-400', code: '400', title: 'KESEJAHTERAAN RAKYAT', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
-      { id: 'c-400.7', code: '400.7', title: 'Kesehatan', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
-      { id: 'c-500', code: '500', title: 'PEREKONOMIAN', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
-      { id: 'c-600', code: '600', title: 'PEKERJAAN UMUM DAN PENATAAN RUANG', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
-      { id: 'c-700', code: '700', title: 'PENGAWASAN', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
-      { id: 'c-800', code: '800', title: 'KEPEGAWAIAN', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
-      { id: 'c-800.1', code: '800.1', title: 'Sumber Daya Manusia / Manajemen ASN', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
-      { id: 'c-900', code: '900', title: 'KEUANGAN', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
+      { id: 'cls-1', code: '000.1', title: 'Ketatausahaan dan Kerumahtanggaan (Umum)', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
+      { id: 'cls-2', code: '000.1.2.3', title: 'Perjalanan Dinas Dalam Negeri / Dalam Daerah', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
+      { id: 'cls-3', code: '000.1.5', title: 'Rapat / Undangan Kedinasan', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
+      { id: 'cls-4', code: '000.1.8', title: 'Pengiriman / Pengantar Surat dan Dokumen Dinas', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
+      { id: 'cls-5', code: '000.7', title: 'Perencanaan Pembangunan Daerah (Renstra, Renja, Musrenbang)', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
+      { id: 'cls-6', code: '000.8', title: 'Organisasi dan Tata Laksana (SAKIP, LAKIP, Perjanjian Kinerja)', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
+      { id: 'cls-7', code: '100.2', title: 'Pemerintahan Umum dan Otonomi Daerah', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
+      { id: 'cls-8', code: '100.2.2', title: 'Koordinasi Penyelenggaraan Pemerintahan Wilayah Kecamatan', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
+      { id: 'cls-9', code: '100.3', title: 'Pemerintahan Desa dan Kelurahan', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
+      { id: 'cls-10', code: '300.1', title: 'Ketenteraman dan Ketertiban Umum (Trantibum)', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
+      { id: 'cls-11', code: '400', title: 'Kesejahteraan Rakyat (Sosial, Bantuan, Kesehatan, Pendidikan)', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
+      { id: 'cls-12', code: '500', title: 'Perekonomian dan Pembangunan', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
+      { id: 'cls-13', code: '700', title: 'Pengawasan, Monitoring dan Evaluasi', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
+      { id: 'cls-14', code: '800.1', title: 'Kepegawaian (Cuti, Kenaikan Pangkat, Pembinaan ASN)', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
+      { id: 'cls-15', code: '900.1', title: 'Keuangan Daerah (DPA, SPJ, Laporan Keuangan)', source: 'Perbup Sragen No. 43 Tahun 2023', status: 'VERIFIED' },
     ];
 
     /* =========================================================================
-       2. KATALOG 31 JENIS NASKAH DINAS
+       2. KATALOG 31 TEMPLATE NASKAH DINAS
        ========================================================================= */
-    const STD_MARGINS = { top: 20, right: 20, bottom: 20, left: 25 };
+    const STD_MARGINS = { top: 20, bottom: 20, left: 25, right: 20 };
 
-    const BASE_KORESPONDENSI_HTML = `
-      <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
-        <tr>
-          <td style="width:56%; vertical-align:top;">
-            <table style="border-collapse:collapse;">
-              <tr><td style="width:85px;">Nomor</td><td style="width:14px;">:</td><td>{{nomor_surat}}</td></tr>
-              <tr><td>Sifat</td><td>:</td><td>{{sifat_surat}}</td></tr>
-              <tr><td>Lampiran</td><td>:</td><td>{{lampiran}}</td></tr>
-              <tr><td style="vertical-align:top;">Hal</td><td style="vertical-align:top;">:</td><td><strong>{{perihal}}</strong></td></tr>
-            </table>
-          </td>
-          <td style="width:44%; vertical-align:top; padding-left:20px;">
-            <div>{{tempat_surat}}, {{tanggal_surat}}</div>
-            <div style="margin-top:10px;">Kepada</div>
-            <div>Yth. {{jabatan_tujuan}}</div>
-            <div>di -</div>
-            <div style="padding-left:24px;"><strong>{{alamat_tujuan}}</strong></div>
-          </td>
-        </tr>
-      </table>
-      <div>{{isi_surat}}</div>
-      <div class="signature-block" style="margin-top:26px; width:46%; margin-left:54%; text-align:left;">
-        <div>{{otoritas_penandatangan}}</div>
-        <div style="height:68px;"></div>
-        <div><strong><u>{{nama_penandatangan}}</u></strong></div>
-        <div>{{pangkat_penandatangan}}</div>
-        <div>{{nip_penandatangan}}</div>
-      </div>
-      <div>{{tembusan_blok}}</div>
-    `;
+    function isRegulasiTemplate(tplOrCategory) {
+      const cat = typeof tplOrCategory === 'string' ? tplOrCategory : (tplOrCategory?.category || '');
+      const id = typeof tplOrCategory === 'object' ? (tplOrCategory?.id || '') : '';
+      return cat === 'REGULASI' || id.includes('keputusan') || id.includes('peraturan');
+    }
 
-    const BASE_LAPORAN_HTML = `
-      <div style="text-align:center; margin-bottom:16px;">
-        <div style="font-size:13pt; font-weight:bold;">{{perihal}}</div>
-        <div>NOMOR : {{nomor_surat}}</div>
-      </div>
-      <div style="font-weight:bold; margin-top:10px;">I. PENDAHULUAN</div>
-      <div style="margin-left:18px;">{{pendahuluan}}</div>
-      <div style="font-weight:bold; margin-top:10px;">II. KEGIATAN YANG DILAKSANAKAN</div>
-      <div style="margin-left:18px;">{{pelaksanaan}}</div>
-      <div style="font-weight:bold; margin-top:10px;">III. HASIL YANG DICAPAI</div>
-      <div style="margin-left:18px;">{{hasil_dicapai}}</div>
-      <div style="font-weight:bold; margin-top:10px;">IV. KESIMPULAN DAN SARAN</div>
-      <div style="margin-left:18px;">{{kesimpulan_saran}}</div>
-      <div style="font-weight:bold; margin-top:10px;">V. PENUTUP</div>
-      <div style="margin-left:18px; text-align:justify;">Demikian laporan ini disusun sebagai bahan pertanggungjawaban dan evaluasi lebih lanjut.</div>
-      <div class="signature-block" style="margin-top:26px; width:46%; margin-left:54%; text-align:left;">
-        <div>{{tempat_surat}}, {{tanggal_surat}}</div>
-        <div>{{otoritas_penandatangan}}</div>
-        <div style="height:66px;"></div>
-        <div><strong><u>{{nama_penandatangan}}</u></strong></div>
-        <div>{{pangkat_penandatangan}}</div>
-        <div>{{nip_penandatangan}}</div>
-      </div>
-    `;
+    function getTemplateFontFamily(tplOrCategory) {
+      return isRegulasiTemplate(tplOrCategory)
+        ? "'Bookman Old Style', Georgia, 'Times New Roman', serif"
+        : "Arial, Helvetica, sans-serif";
+    }
 
-    function makeKorespondensiTpl(id, name, category, defaultKlas, defaultHal, defaultTujuan, defaultIsi) {
+    function getTemplateFontLabel(tplOrCategory) {
+      return isRegulasiTemplate(tplOrCategory)
+        ? "Bookman Old Style 12 pt (Pengaturan / Penetapan)"
+        : "Arial 12 pt (Surat Dinas — Permendagri 18/2024 & PerANRI 5/2021)";
+    }
+
+    function makeKorespondensiTpl(id, name, category, defaultClassification, defaultPerihal, defaultTujuan, defaultIsiHtml) {
       return {
-        id, name, category, defaultClassification: defaultKlas, useKop: true, orientation: 'portrait', margins: STD_MARGINS,
+        id, name, category, defaultClassification, useKop: true, orientation: 'portrait', margins: STD_MARGINS,
         fields: [
           { key: 'sifat_surat', label: 'Sifat Surat', type: 'select', options: ['Biasa', 'Penting', 'Segera', 'Amat Segera', 'Rahasia'], defaultValue: 'Biasa' },
           { key: 'lampiran', label: 'Lampiran', type: 'text', defaultValue: '-' },
-          { key: 'perihal', label: 'Hal / Perihal', type: 'text', required: true, defaultValue: defaultHal },
-          { key: 'jabatan_tujuan', label: 'Kepada Yth.', type: 'text', required: true, defaultValue: defaultTujuan },
-          { key: 'alamat_tujuan', label: 'Di (Tempat Tujuan)', type: 'text', defaultValue: 'TEMPAT' },
-          { key: 'isi_surat', label: 'Isi Naskah Surat', type: 'richtext', required: true, defaultValue: defaultIsi },
-        ],
-        bodyHtml: BASE_KORESPONDENSI_HTML,
-      };
-    }
-
-    function makeLaporanTpl(id, name, defaultKlas, defaultJudul) {
-      return {
-        id, name, category: 'KECAMATAN', defaultClassification: defaultKlas, useKop: true, orientation: 'portrait', margins: STD_MARGINS,
-        fields: [
-          { key: 'perihal', label: 'Judul Laporan', type: 'text', required: true, defaultValue: defaultJudul },
-          { key: 'pendahuluan', label: 'I. Pendahuluan (Umum, Maksud & Tujuan, Dasar)', type: 'richtext', required: true, defaultValue: '<p><strong>A. Umum:</strong> Dalam rangka tertib administrasi penyelenggaraan tugas pemerintahan di wilayah Kecamatan Tangen Kabupaten Sragen.</p><p><strong>B. Maksud dan Tujuan:</strong> Melaporkan capaian kinerja, perkembangan pelaksanaan, serta kendala di lapangan.</p><p><strong>C. Dasar:</strong> DPA Kecamatan Tangen Tahun Anggaran 2026.</p>' },
-          { key: 'pelaksanaan', label: 'II. Kegiatan yang Dilaksanakan', type: 'richtext', required: true, defaultValue: '<p>Tim Kecamatan Tangen telah melaksanakan koordinasi, pembinaan, serta verifikasi lapangan di desa-desa se-Kecamatan Tangen.</p>' },
-          { key: 'hasil_dicapai', label: 'III. Hasil yang Dicapai', type: 'richtext', required: true, defaultValue: '<ol><li>Pelaksanaan kegiatan berjalan tertib sesuai jadwal;</li><li>Dokumen administrasi dan pelaporan desa telah terhimpun.</li></ol>' },
-          { key: 'kesimpulan_saran', label: 'IV. Kesimpulan dan Saran', type: 'richtext', required: true, defaultValue: '<p>Kegiatan terlaksana dengan baik dan perlu monitoring berkala pada triwulan berikutnya.</p>' },
-        ],
-        bodyHtml: BASE_LAPORAN_HTML,
-      };
-    }
-
-    const DEFAULT_TEMPLATES = [
-      makeKorespondensiTpl('tpl-01-surat-dinas', '1. Surat Dinas', 'KORESPONDENSI', '000.1', 'Penyampaian Informasi Kedinasan', 'Kepala Desa se-Kecamatan Tangen', '<p>Menindaklanjuti ketentuan tata kelola pemerintahan di lingkungan Pemerintah Kabupaten Sragen, bersama ini kami sampaikan hal-hal sebagai berikut:</p><p>Demikian untuk menjadi perhatian dan dilaksanakan sebagaimana mestinya.</p>'),
-      {
-        id: 'tpl-02-surat-undangan', name: '2. Surat Undangan', category: 'KORESPONDENSI', defaultClassification: '000.1', useKop: true, orientation: 'portrait', margins: STD_MARGINS,
-        fields: [
-          { key: 'sifat_surat', label: 'Sifat Surat', type: 'select', options: ['Penting', 'Segera', 'Biasa'], defaultValue: 'Penting' },
-          { key: 'lampiran', label: 'Lampiran', type: 'text', defaultValue: '1 (satu) berkas' },
-          { key: 'perihal', label: 'Hal / Perihal', type: 'text', required: true, defaultValue: 'Undangan Rapat Koordinasi' },
-          { key: 'jabatan_tujuan', label: 'Kepada Yth.', type: 'text', required: true, defaultValue: 'Daftar Terlampir' },
-          { key: 'alamat_tujuan', label: 'Di', type: 'text', defaultValue: 'TEMPAT' },
-          { key: 'pembuka_undangan', label: 'Paragraf Pembuka Undangan', type: 'richtext', defaultValue: '<p>Mengharap dengan hormat atas kehadiran Bapak/Ibu/Saudara pada pertemuan yang akan diselenggarakan pada:</p>' },
-          { key: 'hari_tanggal_acara', label: 'Hari / Tanggal Acara', type: 'text', required: true, defaultValue: 'Senin, 14 Desember 2026' },
-          { key: 'waktu_acara', label: 'Waktu', type: 'text', required: true, defaultValue: 'Pukul 09.00 WIB s.d. selesai' },
-          { key: 'tempat_acara', label: 'Tempat Acara', type: 'text', required: true, defaultValue: 'Aula Kantor Kecamatan Tangen' },
-          { key: 'acara', label: 'Acara / Agenda', type: 'richtext', required: true, defaultValue: '<p>Rapat Koordinasi Penyelenggaraan Pemerintahan Kecamatan Tangen</p>' },
-          { key: 'pakaian_acara', label: 'Pakaian (Opsional — Kosongkan jika tidak perlu)', type: 'richtext', defaultValue: '' },
-          { key: 'catatan_acara', label: 'Catatan (Opsional — Kosongkan jika tidak perlu)', type: 'richtext', defaultValue: '' },
-          { key: 'penutup_undangan', label: 'Paragraf Penutup Undangan', type: 'richtext', defaultValue: '<p>Demikian undangan ini disampaikan, atas perhatian dan kehadirannya diucapkan terima kasih.</p>' },
+          { key: 'perihal', label: 'Hal / Perihal', type: 'text', required: true, defaultValue: defaultPerihal },
+          { key: 'jabatan_tujuan', label: 'Kepada Yth. (Tujuan Surat)', type: 'text', required: true, defaultValue: defaultTujuan },
+          { key: 'alamat_tujuan', label: 'Di (Tempat Tujuan)', type: 'text', required: true, defaultValue: 'Tempat' },
+          { key: 'isi_surat', label: 'Isi Naskah Surat', type: 'richtext', required: true, defaultValue: defaultIsiHtml },
         ],
         bodyHtml: `
           <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
             <tr>
               <td style="width:56%; vertical-align:top;">
-                <table style="border-collapse:collapse;">
-                  <tr><td style="width:85px;">Nomor</td><td style="width:14px;">:</td><td>{{nomor_surat}}</td></tr>
+                <table style="width:100%; border-collapse:collapse;">
+                  <tr><td style="width:82px;">Nomor</td><td style="width:14px;">:</td><td>{{nomor_surat}}</td></tr>
                   <tr><td>Sifat</td><td>:</td><td>{{sifat_surat}}</td></tr>
                   <tr><td>Lampiran</td><td>:</td><td>{{lampiran}}</td></tr>
                   <tr><td style="vertical-align:top;">Hal</td><td style="vertical-align:top;">:</td><td><strong>{{perihal}}</strong></td></tr>
                 </table>
               </td>
-              <td style="width:44%; vertical-align:top; padding-left:20px;">
+              <td style="width:44%; vertical-align:top; padding-left:14px;">
                 <div>{{tempat_surat}}, {{tanggal_surat}}</div>
-                <div style="margin-top:10px;">Kepada</div>
+                <div style="margin-top:8px;">Kepada</div>
                 <div>Yth. {{jabatan_tujuan}}</div>
                 <div>di -</div>
-                <div style="padding-left:24px;"><strong>{{alamat_tujuan}}</strong></div>
+                <div style="padding-left:20px; text-decoration:underline;">{{alamat_tujuan}}</div>
+              </td>
+            </tr>
+          </table>
+          <div style="text-align:justify;">{{isi_surat}}</div>
+          <div class="signature-block" style="margin-top:26px; width:46%; margin-left:54%; text-align:left;">
+            <div>{{otoritas_penandatangan}}</div>
+            <div style="height:68px;"></div>
+            <div><strong><u>{{nama_penandatangan}}</u></strong></div>
+            <div>{{pangkat_penandatangan}}</div>
+            <div>{{nip_penandatangan}}</div>
+          </div>
+          {{tembusan_blok}}
+        `,
+      };
+    }
+
+    function makeLaporanTpl(id, name, defaultClassification, judulLaporan) {
+      return {
+        id, name, category: 'KECAMATAN', defaultClassification, useKop: true, orientation: 'portrait', margins: STD_MARGINS,
+        fields: [
+          { key: 'perihal', label: 'Judul Laporan', type: 'text', required: true, defaultValue: judulLaporan },
+          { key: 'pendahuluan', label: 'I. Pendahuluan (Latar Belakang, Maksud & Tujuan, Dasar)', type: 'richtext', required: true, defaultValue: '<p><strong>A. Latar Belakang</strong><br/>Bahwa dalam rangka tertib administrasi dan akuntabilitas pelaksanaan tugas pemerintahan di wilayah Kecamatan Tangen Kabupaten Sragen, perlu disusun laporan pelaksanaan kegiatan.</p><p><strong>B. Dasar Pelaksanaan</strong><br/>DPA Kecamatan Tangen Tahun Anggaran 2026.</p>' },
+          { key: 'pelaksanaan', label: 'II. Kegiatan yang Dilaksanakan', type: 'richtext', required: true, defaultValue: '<p>Kegiatan dilaksanakan pada hari/tanggal bertempat di wilayah Kecamatan Tangen dengan melibatkan unsur perangkat kecamatan, pemerintah desa, dan masyarakat.</p>' },
+          { key: 'hasil_dicapai', label: 'III. Hasil yang Dicapai', type: 'richtext', required: true, defaultValue: '<p>Seluruh rangkaian kegiatan berjalan tertib, lancar, dan menghasilkan capaian sesuai indikator kinerja yang ditetapkan.</p>' },
+          { key: 'kesimpulan_saran', label: 'IV. Simpulan dan Saran / Penutup', type: 'richtext', required: true, defaultValue: '<p>Demikian laporan ini disusun sebagai bahan pertanggungjawaban dan evaluasi pimpinan lebih lanjut.</p>' },
+        ],
+        bodyHtml: `
+          <div style="text-align:center; margin-bottom:16px;">
+            <div style="font-size:13pt; font-weight:bold; text-decoration:underline;">{{perihal}}</div>
+            <div>NOMOR : {{nomor_surat}}</div>
+          </div>
+          <div><strong>I. PENDAHULUAN</strong><div style="margin-left:18px;">{{pendahuluan}}</div></div>
+          <div style="margin-top:10px;"><strong>II. KEGIATAN YANG DILAKSANAKAN</strong><div style="margin-left:18px;">{{pelaksanaan}}</div></div>
+          <div style="margin-top:10px;"><strong>III. HASIL YANG DICAPAI</strong><div style="margin-left:18px;">{{hasil_dicapai}}</div></div>
+          <div style="margin-top:10px;"><strong>IV. SIMPULAN DAN SARAN</strong><div style="margin-left:18px;">{{kesimpulan_saran}}</div></div>
+          <div class="signature-block" style="margin-top:26px; width:46%; margin-left:54%; text-align:left;">
+            <div>Dibuat di {{tempat_surat}}</div>
+            <div>pada tanggal {{tanggal_surat}}</div>
+            <div style="margin-top:6px;">{{otoritas_penandatangan}}</div>
+            <div style="height:66px;"></div>
+            <div><strong><u>{{nama_penandatangan}}</u></strong></div>
+            <div>{{pangkat_penandatangan}}</div>
+            <div>{{nip_penandatangan}}</div>
+          </div>
+        `,
+      };
+    }
+
+    const DEFAULT_TEMPLATES = [
+      makeKorespondensiTpl('tpl-01-surat-dinas', '1. Surat Dinas (Umum)', 'KORESPONDENSI', '000.1', 'Penyampaian Laporan / Koordinasi Kedinasan', 'Kepala Perangkat Daerah Kabupaten Sragen', '<p style="text-indent:30px;">Dengan hormat, menindaklanjuti ketentuan penyelenggaraan pemerintahan daerah di Kabupaten Sragen, bersama ini kami sampaikan hal-hal terkait pelaksanaan tugas pada Kantor Kecamatan Tangen.</p><p style="text-indent:30px;">Demikian untuk menjadikan periksa dan atas kerja samanya diucapkan terima kasih.</p>'),
+      {
+        id: 'tpl-02-surat-undangan', name: '2. Surat Undangan', category: 'KORESPONDENSI', defaultClassification: '000.1.5', useKop: true, orientation: 'portrait', margins: STD_MARGINS,
+        fields: [
+          { key: 'sifat_surat', label: 'Sifat Surat', type: 'select', options: ['Biasa', 'Penting', 'Segera'], defaultValue: 'Penting' },
+          { key: 'lampiran', label: 'Lampiran', type: 'text', defaultValue: '-' },
+          { key: 'perihal', label: 'Hal / Perihal Undangan', type: 'text', required: true, defaultValue: 'Undangan Rapat Koordinasi' },
+          { key: 'jabatan_tujuan', label: 'Kepada Yth. (Jika <= 5 Tujuan)', type: 'text', required: true, defaultValue: 'Kepala Desa se-Kecamatan Tangen' },
+          { key: 'alamat_tujuan', label: 'Di (Tempat Tujuan)', type: 'text', required: true, defaultValue: 'Tangen' },
+          { key: 'pembuka_undangan', label: 'Kalimat Pembuka', type: 'richtext', required: true, defaultValue: '<p style="text-indent:30px;">Mengharap dengan hormat atas kehadiran Bapak/Ibu/Saudara pada pertemuan yang akan diselenggarakan pada:</p>' },
+          { key: 'hari_tanggal_acara', label: 'Hari / Tanggal', type: 'text', required: true, defaultValue: 'Senin, 14 Desember 2026' },
+          { key: 'waktu_acara', label: 'Waktu / Pukul', type: 'text', required: true, defaultValue: '09.00 WIB s.d. selesai' },
+          { key: 'tempat_acara', label: 'Tempat Acara', type: 'text', required: true, defaultValue: 'Aula Kantor Kecamatan Tangen' },
+          { key: 'acara', label: 'Acara / Agenda', type: 'richtext', required: true, defaultValue: '<p>Rapat Koordinasi Penyelenggaraan Pemerintahan Kecamatan dan Desa</p>' },
+          { key: 'pakaian_acara', label: 'Pakaian (Opsional — Kosongkan jika tidak perlu)', type: 'richtext', defaultValue: '' },
+          { key: 'catatan_acara', label: 'Catatan (Opsional — Kosongkan jika tidak perlu)', type: 'richtext', defaultValue: '' },
+          { key: 'penutup_undangan', label: 'Kalimat Penutup', type: 'richtext', required: true, defaultValue: '<p style="text-indent:30px;">Demikian undangan ini kami sampaikan, atas perhatian dan kehadirannya diucapkan terima kasih.</p>' },
+        ],
+        bodyHtml: `
+          <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+            <tr>
+              <td style="width:56%; vertical-align:top;">
+                <table style="width:100%; border-collapse:collapse;">
+                  <tr><td style="width:82px;">Nomor</td><td style="width:14px;">:</td><td>{{nomor_surat}}</td></tr>
+                  <tr><td>Sifat</td><td>:</td><td>{{sifat_surat}}</td></tr>
+                  <tr><td>Lampiran</td><td>:</td><td>{{lampiran}}</td></tr>
+                  <tr><td style="vertical-align:top;">Hal</td><td style="vertical-align:top;">:</td><td><strong>{{perihal}}</strong></td></tr>
+                </table>
+              </td>
+              <td style="width:44%; vertical-align:top; padding-left:14px;">
+                <div>{{tempat_surat}}, {{tanggal_surat}}</div>
+                <div style="margin-top:8px;">Kepada</div>
+                <div>Yth. {{jabatan_tujuan}}</div>
+                <div>di -</div>
+                <div style="padding-left:20px; text-decoration:underline;">{{alamat_tujuan}}</div>
               </td>
             </tr>
           </table>
           <div>{{pembuka_undangan}}</div>
-          <table style="border-collapse:collapse; margin:10px 0 10px 30px; width:90%;">
-            <tr><td style="width:130px; padding:3px 0;">Hari / Tanggal</td><td style="width:15px;">:</td><td><strong>{{hari_tanggal_acara}}</strong></td></tr>
-            <tr><td style="padding:3px 0;">Waktu</td><td>:</td><td>{{waktu_acara}}</td></tr>
-            <tr><td style="padding:3px 0;">Tempat</td><td>:</td><td>{{tempat_acara}}</td></tr>
+          <table style="border-collapse:collapse; margin:8px 0 10px 30px; width:92%;">
+            <tr><td style="width:130px; padding:3px 0; vertical-align:top;">Hari / Tanggal</td><td style="width:14px; vertical-align:top;">:</td><td>{{hari_tanggal_acara}}</td></tr>
+            <tr><td style="padding:3px 0; vertical-align:top;">Waktu</td><td style="vertical-align:top;">:</td><td>{{waktu_acara}}</td></tr>
+            <tr><td style="padding:3px 0; vertical-align:top;">Tempat</td><td style="vertical-align:top;">:</td><td>{{tempat_acara}}</td></tr>
             <tr><td style="padding:3px 0; vertical-align:top;">Acara</td><td style="vertical-align:top;">:</td><td>{{acara}}</td></tr>
             {{pakaian_acara_blok}}
             {{catatan_acara_blok}}
@@ -1427,107 +1812,81 @@
           <div>{{penutup_undangan}}</div>
           <div class="signature-block" style="margin-top:24px; width:46%; margin-left:54%; text-align:left;">
             <div>{{otoritas_penandatangan}}</div>
-            <div style="height:68px;"></div>
+            <div style="height:66px;"></div>
             <div><strong><u>{{nama_penandatangan}}</u></strong></div>
             <div>{{pangkat_penandatangan}}</div>
             <div>{{nip_penandatangan}}</div>
           </div>
-          <div>{{tembusan_blok}}</div>
+          {{tembusan_blok}}
         `,
       },
-      makeKorespondensiTpl('tpl-03-surat-pemberitahuan', '3. Surat Pemberitahuan', 'KORESPONDENSI', '000.1', 'Pemberitahuan Jadwal Pelayanan / Kegiatan', 'Kepala Desa se-Kecamatan Tangen', '<p>Bersama ini diberitahukan dengan hormat bahwa dalam rangka peningkatan kualitas pelayanan administrasi di Kecamatan Tangen, akan dilaksanakan penyesuaian jadwal kegiatan sebagaimana tercantum di bawah ini.</p><p>Demikian pemberitahuan ini disampaikan untuk dimaklumi dan diteruskan kepada masyarakat.</p>'),
-      makeKorespondensiTpl('tpl-04-surat-permohonan', '4. Surat Permohonan', 'KORESPONDENSI', '000.1', 'Permohonan Fasilitasi / Narasumber / Bantuan', 'Kepala Perangkat Daerah Terkait Kab. Sragen', '<p>Sehubungan dengan akan dilaksanakannya kegiatan pembinaan dan pelayanan masyarakat di Kecamatan Tangen Kabupaten Sragen, bersama ini kami mengajukan permohonan fasilitasi dukungan teknis kegiatan dimaksud.</p><p>Demikian permohonan ini kami sampaikan, atas perkenan dan bantuannya diucapkan terima kasih.</p>'),
-      makeKorespondensiTpl('tpl-05-surat-permintaan-data', '5. Surat Permintaan Data', 'KORESPONDENSI', '100.2', 'Permintaan Data Monografi dan Profil Desa', 'Kepala Desa se-Kecamatan Tangen', '<p>Dalam rangka pemutakhiran basis data perencanaan dan evaluasi kinerja Kecamatan Tangen Tahun 2026, dimohon bantuan Saudara untuk mengirimkan data dimaksud selambat-lambatnya pada tanggal yang telah ditentukan.</p><p>Demikian atas perhatian dan kerja samanya disampaikan terima kasih.</p>'),
       {
-        id: 'tpl-06-surat-pengantar', name: '6. Surat Pengantar', category: 'KORESPONDENSI', defaultClassification: '000.1', useKop: true, orientation: 'portrait', margins: STD_MARGINS,
+        id: 'tpl-03-surat-pengantar', name: '3. Surat Pengantar', category: 'KORESPONDENSI', defaultClassification: '000.1.8', useKop: true, orientation: 'portrait', margins: STD_MARGINS,
         fields: [
-          { key: 'perihal', label: 'Perihal Pengiriman', type: 'text', required: true, defaultValue: 'Pengiriman Berkas Administrasi Kecamatan Tangen' },
-          { key: 'jabatan_tujuan', label: 'Kepada Yth.', type: 'text', required: true, defaultValue: 'Sekretaris Daerah Kabupaten Sragen' },
-          { key: 'alamat_tujuan', label: 'Di', type: 'text', defaultValue: 'SRAGEN' },
-          { key: 'uraian_berkas', label: 'Jenis Naskah Dinas / Barang yang Dikirim', type: 'richtext', required: true, defaultValue: '<p>Laporan Evaluasi Kinerja Kecamatan Tangen Tahun 2026</p>' },
-          { key: 'banyaknya_berkas', label: 'Banyaknya', type: 'text', defaultValue: '1 (satu) bendel' },
-          { key: 'keterangan_berkas', label: 'Keterangan', type: 'richtext', defaultValue: '<p>Disampaikan dengan hormat untuk dapat dipergunakan sebagaimana mestinya.</p>' },
+          { key: 'perihal', label: 'Perihal Pengantar', type: 'text', required: true, defaultValue: 'Pengantar Laporan / Dokumen Kedinasan' },
+          { key: 'jabatan_tujuan', label: 'Kepada Yth.', type: 'text', required: true, defaultValue: 'Bupati Sragen c.q. Kepala Bagian Pemerintahan Setda' },
+          { key: 'alamat_tujuan', label: 'Di', type: 'text', required: true, defaultValue: 'SRAGEN' },
+          { key: 'uraian_berkas', label: 'Naskah Dinas / Barang yang Dikirim', type: 'richtext', required: true, defaultValue: '<p>1 (satu) berkas Laporan Penyelenggaraan Pemerintahan Kecamatan Tangen Tahun 2026</p>' },
+          { key: 'jumlah_berkas', label: 'Banyaknya', type: 'text', required: true, defaultValue: '1 (satu) berkas' },
+          { key: 'keterangan_berkas', label: 'Keterangan', type: 'richtext', defaultValue: '<p>Disampaikan dengan hormat untuk menjadikan periksa dan bahan tindak lanjut.</p>' },
         ],
         bodyHtml: `
           <div style="text-align:right; margin-bottom:10px;">{{tempat_surat}}, {{tanggal_surat}}</div>
-          <div style="margin-bottom:14px;">
-            <div>Kepada</div><div>Yth. {{jabatan_tujuan}}</div><div>di -</div>
-            <div style="padding-left:24px;"><strong>{{alamat_tujuan}}</strong></div>
-          </div>
-          <div style="text-align:center; margin:16px 0;">
+          <div style="margin-bottom:14px;">Kepada Yth.<br/>{{jabatan_tujuan}}<br/>di - <u>{{alamat_tujuan}}</u></div>
+          <div style="text-align:center; margin-bottom:12px;">
             <div style="font-size:13pt; font-weight:bold; text-decoration:underline;">SURAT PENGANTAR</div>
             <div>NOMOR : {{nomor_surat}}</div>
           </div>
-          <table style="width:100%; border-collapse:collapse; margin:12px 0;" border="1">
+          <table style="width:100%; border-collapse:collapse;" border="1">
             <thead>
-              <tr style="background:#f8fafc;">
-                <th style="border:1px solid #000; padding:6px; width:40px; text-align:center;">No</th>
-                <th style="border:1px solid #000; padding:6px;">Jenis Naskah Dinas / Barang yang Dikirim</th>
-                <th style="border:1px solid #000; padding:6px; width:130px; text-align:center;">Banyaknya</th>
-                <th style="border:1px solid #000; padding:6px; width:180px;">Keterangan</th>
+              <tr style="background:#f3f4f6;">
+                <th style="padding:6px; width:40px; text-align:center;">No.</th>
+                <th style="padding:6px; text-align:center;">Naskah Dinas / Barang yang Dikirim</th>
+                <th style="padding:6px; width:125px; text-align:center;">Banyaknya</th>
+                <th style="padding:6px; width:175px; text-align:center;">Keterangan</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td style="border:1px solid #000; padding:8px; text-align:center;">1.</td>
-                <td style="border:1px solid #000; padding:8px;">{{uraian_berkas}}</td>
-                <td style="border:1px solid #000; padding:8px; text-align:center;">{{banyaknya_berkas}}</td>
-                <td style="border:1px solid #000; padding:8px;">{{keterangan_berkas}}</td>
+                <td style="padding:8px; text-align:center; vertical-align:top;">1.</td>
+                <td style="padding:8px; vertical-align:top;">{{uraian_berkas}}</td>
+                <td style="padding:8px; text-align:center; vertical-align:top;">{{jumlah_berkas}}</td>
+                <td style="padding:8px; vertical-align:top;">{{keterangan_berkas}}</td>
               </tr>
             </tbody>
           </table>
           <table class="signature-block" style="width:100%; border-collapse:collapse; margin-top:26px;">
             <tr>
-              <td style="width:48%; vertical-align:top;">
-                <div>Diterima tanggal : ..............................</div>
-                <div style="margin-top:6px;">Penerima,</div><div style="height:64px;"></div>
-                <div>( .................................................... )</div><div>NIP.</div>
+              <td style="width:50%; vertical-align:top;">
+                <div>Diterima tanggal : ............................</div>
+                <div style="margin-top:4px;">Penerima,</div>
+                <div style="height:64px;"></div>
+                <div>( ............................................ )</div>
+                <div>NIP.</div>
               </td>
-              <td style="width:52%; vertical-align:top; padding-left:20px;">
-                <div>Pengirim,</div><div>{{otoritas_penandatangan}}</div><div style="height:64px;"></div>
-                <div><strong><u>{{nama_penandatangan}}</u></strong></div><div>{{pangkat_penandatangan}}</div><div>{{nip_penandatangan}}</div>
+              <td style="width:50%; vertical-align:top; padding-left:20px;">
+                <div>Pengirim,</div>
+                <div>{{otoritas_penandatangan}}</div>
+                <div style="height:64px;"></div>
+                <div><strong><u>{{nama_penandatangan}}</u></strong></div>
+                <div>{{nip_penandatangan}}</div>
               </td>
             </tr>
           </table>
         `,
       },
-      makeKorespondensiTpl('tpl-07-surat-balasan', '7. Surat Balasan', 'KORESPONDENSI', '000.1', 'Jawaban / Tanggapan atas Surat Saudara', 'Pemohon / Instansi Pengirim', '<p>Menindaklanjuti surat Saudara perihal permohonan informasi/koordinasi kedinasan di wilayah Kecamatan Tangen, bersama ini kami sampaikan tanggapan sebagai berikut:</p><p>Demikian untuk menjadi maklum dan atas perhatiannya disampaikan terima kasih.</p>'),
-      {
-        id: 'tpl-08-surat-rekomendasi', name: '8. Surat Rekomendasi', category: 'KORESPONDENSI', defaultClassification: '100.2', useKop: true, orientation: 'portrait', margins: STD_MARGINS,
-        fields: [
-          { key: 'perihal', label: 'Perihal Rekomendasi', type: 'text', required: true, defaultValue: 'Rekomendasi Kegiatan / Administrasi Wilayah' },
-          { key: 'dasar_surat', label: 'Dasar Pertimbangan', type: 'richtext', required: true, defaultValue: '<ol><li>Surat Permohonan dari Pemohon / Pemerintah Desa;</li><li>Hasil verifikasi berkas administrasi tingkat Kecamatan Tangen.</li></ol>' },
-          { key: 'nama_direkomendasikan', label: 'Nama / Lembaga yang Direkomendasikan', type: 'text', required: true },
-          { key: 'alamat_direkomendasikan', label: 'Alamat / Kedudukan', type: 'text', required: true },
-          { key: 'isi_surat', label: 'Isi Rekomendasi', type: 'richtext', required: true, defaultValue: '<p>Pada prinsipnya Camat Tangen memberikan rekomendasi dan mendukung pelaksanaan kegiatan dimaksud sepanjang mematuhi ketentuan peraturan perundang-undangan yang berlaku.</p>' },
-        ],
-        bodyHtml: `
-          <div style="text-align:center; margin-bottom:16px;">
-            <div style="font-size:14pt; font-weight:bold; text-decoration:underline;">SURAT REKOMENDASI</div>
-            <div>NOMOR : {{nomor_surat}}</div>
-          </div>
-          <div style="margin-bottom:12px;"><strong>Dasar :</strong>{{dasar_surat}}</div>
-          <p style="text-indent:30px;">Camat Tangen Kabupaten Sragen dengan ini memberikan rekomendasi kepada:</p>
-          <table style="border-collapse:collapse; margin:8px 0 12px 30px; width:90%;">
-            <tr><td style="width:150px;">Nama / Lembaga</td><td style="width:15px;">:</td><td><strong>{{nama_direkomendasikan}}</strong></td></tr>
-            <tr><td>Alamat</td><td>:</td><td>{{alamat_direkomendasikan}}</td></tr>
-            <tr><td>Keperluan</td><td>:</td><td>{{perihal}}</td></tr>
-          </table>
-          <div>{{isi_surat}}</div>
-          <div class="signature-block" style="margin-top:26px; width:46%; margin-left:54%; text-align:left;">
-            <div>{{tempat_surat}}, {{tanggal_surat}}</div>
-            <div>{{otoritas_penandatangan}}</div><div style="height:68px;"></div>
-            <div><strong><u>{{nama_penandatangan}}</u></strong></div><div>{{pangkat_penandatangan}}</div><div>{{nip_penandatangan}}</div>
-          </div>
-        `,
-      },
+      makeKorespondensiTpl('tpl-04-surat-permohonan', '4. Surat Permohonan', 'KORESPONDENSI', '000.1', 'Permohonan Fasilitasi / Dukungan Kegiatan', 'Kepala Perangkat Daerah Kabupaten Sragen', '<p style="text-indent:30px;">Dengan hormat, dalam rangka mendukung kelancaran pelaksanaan program kerja Kecamatan Tangen Kabupaten Sragen, bersama ini kami mengajukan permohonan kepada Bapak/Ibu berkenan memfasilitasi kegiatan dimaksud.</p><p style="text-indent:30px;">Demikian permohonan ini kami sampaikan, atas perhatian dan perkenannya diucapkan terima kasih.</p>'),
+      makeKorespondensiTpl('tpl-05-surat-pemberitahuan', '5. Surat Pemberitahuan', 'KORESPONDENSI', '000.1', 'Pemberitahuan Pelaksanaan Kegiatan / Pelayanan', 'Kepala Desa se-Kecamatan Tangen', '<p style="text-indent:30px;">Dengan hormat, diberitahukan kepada seluruh Kepala Desa dan Perangkat Desa di wilayah Kecamatan Tangen mengenai jadwal pelaksanaan kegiatan administrasi dan pelayanan masyarakat.</p><p style="text-indent:30px;">Demikian pemberitahuan ini disampaikan untuk dipedomani dan dilaksanakan sebagaimana mestinya.</p>'),
+      makeKorespondensiTpl('tpl-06-surat-edaran', '6. Surat Edaran (SE Kecamatan)', 'KORESPONDENSI', '000.1', 'TENTANG PEDOMAN TERTIB ADMINISTRASI PEMERINTAHAN DESA DI KECAMATAN TANGEN', 'Kepala Desa se-Kecamatan Tangen', '<p style="text-indent:30px;">Menindaklanjuti ketentuan peraturan perundang-undangan yang berlaku, dengan ini diminta perhatian Saudara terhadap hal-hal sebagai berikut:</p><ol><li>Meningkatkan disiplin kerja dan kualitas pelayanan publik di kantor desa;</li><li>Menyampaikan laporan administrasi kependudukan dan keuangan desa secara tepat waktu.</li></ol><p style="text-indent:30px;">Demikian Surat Edaran ini disampaikan untuk dilaksanakan dengan penuh tanggung jawab.</p>'),
+      makeKorespondensiTpl('tpl-07-surat-balasan', '7. Surat Balasan / Tanggapan', 'KORESPONDENSI', '000.1', 'Tanggapan / Balasan Surat Nomor ...', 'Kepala Perangkat Daerah Kabupaten Sragen', '<p style="text-indent:30px;">Membalas surat Saudara Nomor ... tanggal ... perihal ..., bersama ini kami sampaikan data dan tanggapan resmi dari Kantor Kecamatan Tangen sebagaimana terlampir.</p><p style="text-indent:30px;">Demikian untuk menjadikan periksa dan atas kerja samanya diucapkan terima kasih.</p>'),
+      makeKorespondensiTpl('tpl-08-surat-rekomendasi', '8. Surat Rekomendasi', 'KORESPONDENSI', '100.2', 'Rekomendasi Kegiatan / Administrasi Wilayah Kecamatan Tangen', 'Pemohon / Instansi Terkait', '<p style="text-indent:30px;">Berdasarkan hasil penelitian berkas dan pertimbangan teknis kewilayahan, Camat Tangen Kabupaten Sragen pada prinsipnya memberikan rekomendasi atas permohonan dimaksud sepanjang mematuhi ketentuan peraturan perundang-undangan yang berlaku.</p><p style="text-indent:30px;">Demikian Surat Rekomendasi ini dibuat untuk dipergunakan sebagaimana mestinya.</p>'),
       {
         id: 'tpl-09-surat-perintah', name: '9. Surat Perintah', category: 'PENUGASAN', defaultClassification: '800.1', useKop: true, orientation: 'portrait', margins: STD_MARGINS,
         fields: [
-          { key: 'perihal', label: 'Ringkasan Perintah', type: 'text', required: true, defaultValue: 'Surat Perintah Pelaksanaan Tugas Kedinasan' },
-          { key: 'dasar_surat', label: 'Menimbang / Dasar', type: 'richtext', required: true, defaultValue: '<ol><li>Kepentingan dinas pada Kantor Kecamatan Tangen Kabupaten Sragen;</li><li>Dokumen Pelaksanaan Anggaran Kecamatan Tangen Tahun 2026.</li></ol>' },
-          { key: 'nama_pegawai', label: 'Nama Pegawai', type: 'text', required: true },
-          { key: 'nip_pegawai', label: 'NIP', type: 'text', required: true },
+          { key: 'perihal', label: 'Judul Ringkas Perintah', type: 'text', required: true, defaultValue: 'Surat Perintah Pelaksanaan Tugas Kedinasan' },
+          { key: 'dasar_surat', label: 'Dasar Perintah', type: 'richtext', required: true, defaultValue: '<ol><li>Peraturan Bupati Sragen Nomor 1 Tahun 2024 tentang Kedudukan, Susunan Organisasi, Tugas dan Fungsi serta Tata Kerja Kecamatan dan Kelurahan;</li><li>Kebutuhan kelancaran pelaksanaan tugas pada Kantor Kecamatan Tangen.</li></ol>' },
+          { key: 'nama_pegawai', label: 'Nama Pegawai Diperintah', type: 'text', required: true },
+          { key: 'nip_pegawai', label: 'NIP Pegawai', type: 'text', required: true },
           { key: 'pangkat_pegawai', label: 'Pangkat / Golongan', type: 'text', defaultValue: 'Penata Muda / III.a' },
           { key: 'jabatan_pegawai', label: 'Jabatan', type: 'text', defaultValue: 'Pranata Komputer Terampil' },
           { key: 'untuk_tugas', label: 'Untuk (Uraian Perintah)', type: 'richtext', required: true, defaultValue: '<p>Melaksanakan tugas kedinasan sesuai arahan pimpinan dan melaporkan hasilnya kepada Camat Tangen.</p>' },
@@ -1873,7 +2232,7 @@
     ];
 
     /* =========================================================================
-       3. INISIALISASI INDEXEDDB & MIGRASI FIELD
+       3. INISIALISASI INDEXEDDB & MIGRASI FIELD OTOMATIS
        ========================================================================= */
     function openDatabase() {
       return new Promise((resolve, reject) => {
@@ -1937,7 +2296,7 @@
         const pakaianField = tpl.fields.find((f) => f.key === 'pakaian_acara');
         if (pakaianField) {
           pakaianField.label = 'Pakaian (Opsional — Kosongkan jika tidak perlu)';
-          if (pakaianField.defaultValue === '<p>Pakaian Dinas Harian (PDH) yang berlaku</p>') {
+          if (pakaianField.defaultValue && pakaianField.defaultValue.includes('Pakaian Dinas Harian')) {
             pakaianField.defaultValue = '';
           }
         }
@@ -1954,7 +2313,7 @@
         }
         if (tpl.bodyHtml && tpl.bodyHtml.includes('{{pakaian_acara}}')) {
           tpl.bodyHtml = tpl.bodyHtml.replace(
-            /<tr><td[^>]*>Pakaian<\/td><td[^>]*>:<\/td><td>{{\s*pakaian_acara\s*}}<\/td><\/tr>/i,
+            /<tr[^>]*>\s*<td[^>]*>\s*Pakaian\s*<\/td>\s*<td[^>]*>\s*:\s*<\/td>\s*<td[^>]*>\s*{{\s*pakaian_acara\s*}}\s*<\/td>\s*<\/tr>/gi,
             '{{pakaian_acara_blok}}\n            {{catatan_acara_blok}}'
           );
         } else if (tpl.bodyHtml && tpl.bodyHtml.includes('{{pakaian_acara_blok}}') && !tpl.bodyHtml.includes('{{catatan_acara_blok}}')) {
@@ -2004,10 +2363,18 @@
       appState.regulations = regs;
 
       appState.documents = await dbGetAll('documents');
+
+      const accSetting = settings.find((s) => s.id === 'user_accounts');
+      if (accSetting && Array.isArray(accSetting.list) && accSetting.list.length > 0) {
+        appState.accounts = accSetting.list;
+      } else {
+        appState.accounts = JSON.parse(JSON.stringify(DEFAULT_ACCOUNTS));
+        await dbPut('settings', { id: 'user_accounts', list: appState.accounts });
+      }
     }
 
     /* =========================================================================
-       4. NAVIGASI, MODE & CUSTOM MS WORD EDITOR ENGINE (TANPA CKEDITOR)
+       4. NAVIGASI, MODE & CUSTOM MS WORD EDITOR ENGINE
        ========================================================================= */
     const VIEW_TITLES = {
       dashboard: 'Dashboard Persuratan Kecamatan Tangen',
@@ -2019,14 +2386,105 @@
       'riwayat-dokumen': 'Riwayat Dokumen Resmi',
       'pengaturan-identitas': 'Pengaturan Identitas & Kop Surat',
       'pengaturan-penomoran': 'Pengaturan Penomoran Otomatis',
+      'manajemen-akun': 'Manajemen Akun Login & Hak Akses Role',
       'referensi-regulasi': 'Referensi Regulasi Tata Naskah Dinas & Kearsipan',
       'backup-restore': 'Backup & Restore Data Lokal',
     };
 
+    const ADMIN_ONLY_VIEWS = ['editor-template', 'pengaturan-identitas', 'pengaturan-penomoran', 'manajemen-akun'];
+
+    let selectedLoginRole = 'USER';
+
+    function selectLoginRoleTab(role) {
+      selectedLoginRole = role;
+      document.getElementById('tab-login-user').classList.toggle('active', role === 'USER');
+      document.getElementById('tab-login-admin').classList.toggle('active', role === 'ADMIN');
+      const errBox = document.getElementById('login-error-box');
+      if (errBox) errBox.style.display = 'none';
+    }
+
+    function toggleLoginPasswordVisibility() {
+      const pwInput = document.getElementById('login-password');
+      if (!pwInput) return;
+      pwInput.type = pwInput.type === 'password' ? 'text' : 'password';
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const uname = (document.getElementById('login-username').value || '').trim();
+      const pword = document.getElementById('login-password').value || '';
+      const errBox = document.getElementById('login-error-box');
+
+      const matched = appState.accounts.find(
+        (acc) => acc.username.toLowerCase() === uname.toLowerCase() && acc.password === pword
+      );
+
+      if (!matched) {
+        errBox.textContent = 'Username atau kata sandi salah. Silakan periksa kembali.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      if (matched.role !== selectedLoginRole) {
+        errBox.textContent = `Akun "${matched.username}" terdaftar sebagai ${matched.role}. Silakan pilih tab "Login ${matched.role === 'ADMIN' ? 'Admin' : 'User'}" di atas.`;
+        errBox.style.display = 'block';
+        return;
+      }
+
+      errBox.style.display = 'none';
+      appState.currentUser = {
+        id: matched.id,
+        username: matched.username,
+        fullName: matched.fullName,
+        role: matched.role
+      };
+      sessionStorage.setItem('sip_surat_current_user', JSON.stringify(appState.currentUser));
+      applyAuthenticatedSession();
+    }
+
+    function applyAuthenticatedSession() {
+      const overlay = document.getElementById('login-screen-overlay');
+      const logoImg = document.getElementById('login-logo-img');
+      if (logoImg && appState.institution?.leftLogoBase64) {
+        logoImg.src = appState.institution.leftLogoBase64;
+      }
+
+      if (!appState.currentUser) {
+        if (overlay) overlay.classList.remove('hidden');
+        return;
+      }
+
+      if (overlay) overlay.classList.add('hidden');
+      setAppMode(appState.currentUser.role);
+
+      const nameEl = document.getElementById('session-user-fullname');
+      const roleEl = document.getElementById('session-user-role-badge');
+      if (nameEl) nameEl.textContent = appState.currentUser.fullName;
+      if (roleEl) {
+        roleEl.textContent = appState.currentUser.role;
+        roleEl.className = appState.currentUser.role === 'ADMIN' ? 'role-badge-admin' : 'role-badge-user';
+      }
+
+      navigateTo('dashboard');
+    }
+
+    function handleLogout() {
+      if (!confirm('Keluar dari sesi login saat ini?')) return;
+      appState.currentUser = null;
+      sessionStorage.removeItem('sip_surat_current_user');
+      document.getElementById('login-username').value = '';
+      document.getElementById('login-password').value = '';
+      document.getElementById('login-error-box').style.display = 'none';
+      applyAuthenticatedSession();
+    }
+
     function navigateTo(viewId) {
-      const adminViews = ['editor-template', 'pengaturan-identitas', 'pengaturan-penomoran'];
-      if (appState.mode === 'USER' && adminViews.includes(viewId)) {
-        alert('Menu ini hanya dapat diakses pada Mode Administrator.');
+      if (!appState.currentUser) {
+        applyAuthenticatedSession();
+        return;
+      }
+      if (appState.mode === 'USER' && ADMIN_ONLY_VIEWS.includes(viewId)) {
+        alert('Akses Ditolak: Menu ini khusus untuk Role Administrator (ADMIN).');
         return;
       }
 
@@ -2049,16 +2507,90 @@
       if (viewId === 'referensi-regulasi') renderRegulationsTable();
       if (viewId === 'pengaturan-identitas') loadInstitutionSettingsForm();
       if (viewId === 'pengaturan-penomoran') loadNumberingSettingsForm();
+      if (viewId === 'manajemen-akun') renderAccountsTable();
       if (viewId === 'editor-template') initVisualTemplateEditor();
     }
 
     function setAppMode(mode) {
       appState.mode = mode;
-      localStorage.setItem('sip_surat_mode', mode);
-      document.getElementById('btn-mode-admin').classList.toggle('active', mode === 'ADMIN');
-      document.getElementById('btn-mode-user').classList.toggle('active', mode === 'USER');
-      document.querySelectorAll('.admin-only').forEach((el) => el.classList.toggle('locked', mode === 'USER'));
-      document.querySelectorAll('.admin-action').forEach((el) => { el.style.display = mode === 'USER' ? 'none' : ''; });
+      document.querySelectorAll('.admin-only').forEach((el) => {
+        el.style.display = mode === 'USER' ? 'none' : '';
+      });
+      document.querySelectorAll('.admin-action').forEach((el) => {
+        el.style.display = mode === 'USER' ? 'none' : '';
+      });
+    }
+
+    function renderAccountsTable() {
+      const tbody = document.getElementById('accounts-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = appState.accounts.map((acc) => `
+        <tr>
+          <td><strong>${acc.fullName}</strong></td>
+          <td><code>${acc.username}</code></td>
+          <td>${acc.role === 'ADMIN' ? '<span class="role-badge-admin">ADMIN</span>' : '<span class="role-badge-user">USER</span>'}</td>
+          <td><code>${acc.password}</code></td>
+          <td>
+            <button type="button" class="btn btn-outline btn-sm" onclick="changeAccountPassword('${acc.id}')">Ubah Sandi</button>
+            ${acc.id !== appState.currentUser?.id ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteUserAccount('${acc.id}')">Hapus</button>` : '<small style="color:var(--slate-500);">(Aktif)</small>'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function addUserAccount() {
+      const fullName = document.getElementById('new-acc-fullname').value.trim();
+      const username = document.getElementById('new-acc-username').value.trim();
+      const password = document.getElementById('new-acc-password').value.trim();
+      const role = document.getElementById('new-acc-role').value;
+
+      if (!fullName || !username || !password) {
+        alert('Nama lengkap, username, dan kata sandi wajib diisi.');
+        return;
+      }
+      if (appState.accounts.some((a) => a.username.toLowerCase() === username.toLowerCase())) {
+        alert('Username sudah digunakan oleh akun lain.');
+        return;
+      }
+
+      appState.accounts.push({
+        id: 'acc-' + Date.now(),
+        fullName,
+        username,
+        password,
+        role
+      });
+      await dbPut('settings', { id: 'user_accounts', list: appState.accounts });
+      document.getElementById('new-acc-fullname').value = '';
+      document.getElementById('new-acc-username').value = '';
+      document.getElementById('new-acc-password').value = '';
+      renderAccountsTable();
+      alert('Akun pengguna baru berhasil ditambahkan.');
+    }
+
+    async function changeAccountPassword(accId) {
+      const acc = appState.accounts.find((a) => a.id === accId);
+      if (!acc) return;
+      const newPw = prompt(`Masukkan kata sandi baru untuk akun "${acc.username}":`, acc.password);
+      if (!newPw || !newPw.trim()) return;
+      acc.password = newPw.trim();
+      await dbPut('settings', { id: 'user_accounts', list: appState.accounts });
+      renderAccountsTable();
+      alert('Kata sandi berhasil diperbarui.');
+    }
+
+    async function deleteUserAccount(accId) {
+      const acc = appState.accounts.find((a) => a.id === accId);
+      if (!acc) return;
+      const adminCount = appState.accounts.filter((a) => a.role === 'ADMIN').length;
+      if (acc.role === 'ADMIN' && adminCount <= 1) {
+        alert('Tidak dapat menghapus satu-satunya akun ADMIN.');
+        return;
+      }
+      if (!confirm(`Hapus akun "${acc.username}"?`)) return;
+      appState.accounts = appState.accounts.filter((a) => a.id !== accId);
+      await dbPut('settings', { id: 'user_accounts', list: appState.accounts });
+      renderAccountsTable();
     }
 
     function formatIndoDate(dateStr) {
@@ -2074,9 +2606,6 @@
       return romans[isNaN(d.getTime()) ? new Date().getMonth() : d.getMonth()];
     }
 
-    /* -------------------------------------------------------------------------
-       CUSTOM MS WORD EDITOR BUILDER (FULL RIBBON, TABLE TOOLS, TAB-SAFE)
-       ------------------------------------------------------------------------- */
     const wordEditorInstances = {};
 
     function execWordCmd(editorId, command, value = null) {
@@ -2217,6 +2746,9 @@
     function createMsWordEditor(editorId, mountContainer, initialHtml, options = {}) {
       const isFullPage = options.fullPage === true;
       const onChangeCallback = options.onChange || null;
+      const defaultIsRegulasi = options.isRegulasi === true;
+      const defaultFontLabel = defaultIsRegulasi ? 'Bookman Old Style 12pt' : 'Arial 12pt';
+      const defaultFontCss = defaultIsRegulasi ? "'Bookman Old Style', Georgia, 'Times New Roman', serif" : "Arial, Helvetica, sans-serif";
 
       mountContainer.innerHTML = `
         <div class="word-editor-wrapper">
@@ -2225,18 +2757,15 @@
             <span style="margin-left:auto; font-size:10.5px; opacity:0.85; padding-bottom:4px;">MS Word Style Editor • Tab = Indent</span>
           </div>
           <div class="word-toolbar">
-            <!-- Undo / Redo -->
             <div class="word-tool-group">
               <button type="button" class="word-btn" title="Undo (Ctrl+Z)" onclick="execWordCmd('${editorId}','undo')">↶</button>
               <button type="button" class="word-btn" title="Redo (Ctrl+Y)" onclick="execWordCmd('${editorId}','redo')">↷</button>
             </div>
-
-            <!-- Font & Ukuran -->
             <div class="word-tool-group">
-              <select class="word-select" title="Jenis Huruf (Font)" onchange="execWordCmd('${editorId}','fontName',this.value)">
-                <option value="Bookman Old Style" selected>Bookman Old Style</option>
+              <select id="font-sel-${editorId}" class="word-select" title="Jenis Huruf (Font)" onchange="execWordCmd('${editorId}','fontName',this.value)">
+                <option value="Arial" ${!defaultIsRegulasi ? 'selected' : ''}>Arial (Surat Dinas)</option>
+                <option value="Bookman Old Style" ${defaultIsRegulasi ? 'selected' : ''}>Bookman Old Style (Pengaturan/SK)</option>
                 <option value="Times New Roman">Times New Roman</option>
-                <option value="Arial">Arial</option>
                 <option value="Calibri">Calibri</option>
                 <option value="Tahoma">Tahoma</option>
               </select>
@@ -2250,8 +2779,6 @@
                 <option value="16pt">16 pt</option>
               </select>
             </div>
-
-            <!-- Format Teks -->
             <div class="word-tool-group">
               <button type="button" class="word-btn" title="Tebal (Bold)" onclick="execWordCmd('${editorId}','bold')"><b>B</b></button>
               <button type="button" class="word-btn" title="Miring (Italic)" onclick="execWordCmd('${editorId}','italic')"><i>I</i></button>
@@ -2262,8 +2789,6 @@
               <input type="color" class="word-color-picker" value="#000000" title="Warna Teks" onchange="execWordCmd('${editorId}','foreColor',this.value)" />
               <input type="color" class="word-color-picker" value="#fef08a" title="Warna Stabilo / Latar Teks" onchange="execWordCmd('${editorId}','hiliteColor',this.value)" />
             </div>
-
-            <!-- Perataan Paragraf & Spasi -->
             <div class="word-tool-group">
               <button type="button" class="word-btn" title="Rata Kiri" onclick="execWordCmd('${editorId}','justifyLeft')">⬅</button>
               <button type="button" class="word-btn" title="Rata Tengah" onclick="execWordCmd('${editorId}','justifyCenter')">↔</button>
@@ -2276,16 +2801,12 @@
                 <option value="2.0">Spasi 2.0</option>
               </select>
             </div>
-
-            <!-- Daftar & Indentasi -->
             <div class="word-tool-group">
               <button type="button" class="word-btn" title="Daftar Poin (Bullets)" onclick="execWordCmd('${editorId}','insertUnorderedList')">• List</button>
               <button type="button" class="word-btn" title="Daftar Nomor (Numbering)" onclick="execWordCmd('${editorId}','insertOrderedList')">1. List</button>
               <button type="button" class="word-btn" title="Kurangi Indentasi" onclick="execWordCmd('${editorId}','outdent')">⇤</button>
               <button type="button" class="word-btn" title="Tambah Indentasi" onclick="execWordCmd('${editorId}','indent')">⇥</button>
             </div>
-
-            <!-- Tabel & Sisipan -->
             <div class="word-tool-group">
               <button type="button" class="word-btn" title="Sisipkan Tabel Bergaris" onclick="insertWordTable('${editorId}', true)">⊞ Tabel</button>
               <button type="button" class="word-btn" title="Sisipkan Tabel Layout Tanpa Garis" onclick="insertWordTable('${editorId}', false)">⊟ Layout</button>
@@ -2296,21 +2817,19 @@
               <button type="button" class="word-btn" title="Garis Pemisah Horizontal" onclick="execWordCmd('${editorId}','insertHorizontalRule')">―</button>
               <button type="button" class="word-btn" title="Bersihkan Format" onclick="execWordCmd('${editorId}','removeFormat')">Tx</button>
             </div>
-
-            <!-- Mode Kode HTML -->
             <div class="word-tool-group">
               <button type="button" id="btn-src-${editorId}" class="word-btn" title="Edit Kode HTML Langsung" onclick="toggleWordSourceMode('${editorId}')">&lt;/&gt; HTML</button>
             </div>
           </div>
 
           <div class="word-canvas-area ${isFullPage ? '' : 'compact'}" id="canvas-wrap-${editorId}">
-            <div id="sheet-${editorId}" class="word-editable-sheet ${isFullPage ? 'a4-sheet-mode' : ''}" contenteditable="true" spellcheck="false"></div>
+            <div id="sheet-${editorId}" class="word-editable-sheet ${isFullPage ? 'a4-sheet-mode' : ''}" style="font-family:${defaultFontCss};" contenteditable="true" spellcheck="false"></div>
           </div>
           <textarea id="src-${editorId}" class="word-html-source"></textarea>
 
           <div class="word-statusbar">
             <span id="status-words-${editorId}">0 kata • Siap diketik</span>
-            <span>Font Standar: Bookman Old Style 12pt</span>
+            <span id="status-font-${editorId}">Font Standar: ${defaultFontLabel}</span>
           </div>
         </div>
       `;
@@ -2319,8 +2838,20 @@
       const sourceArea = document.getElementById('src-' + editorId);
       const canvasWrap = document.getElementById('canvas-wrap-' + editorId);
       const statusLabel = document.getElementById('status-words-' + editorId);
+      const statusFontLabel = document.getElementById('status-font-' + editorId);
+      const fontSelectEl = document.getElementById('font-sel-' + editorId);
 
       sheet.innerHTML = initialHtml || '';
+
+      const setBaseFont = (isReg) => {
+        sheet.style.fontFamily = isReg
+          ? "'Bookman Old Style', Georgia, 'Times New Roman', serif"
+          : "Arial, Helvetica, sans-serif";
+        if (fontSelectEl) fontSelectEl.value = isReg ? 'Bookman Old Style' : 'Arial';
+        if (statusFontLabel) {
+          statusFontLabel.textContent = `Font Standar: ${isReg ? 'Bookman Old Style 12pt' : 'Arial 12pt'}`;
+        }
+      };
 
       const updateWordCount = () => {
         const text = (sheet.innerText || '').trim();
@@ -2341,7 +2872,6 @@
         updateWordCount();
       };
 
-      // Tangkap tombol Tab agar menjorok 4 spasi (atau pindah sel tabel) dan TIDAK pindah form
       sheet.addEventListener('keydown', (e) => {
         if (e.key === 'Tab') {
           e.preventDefault();
@@ -2379,6 +2909,7 @@
         isSourceMode: false,
         getData,
         setData,
+        setBaseFont,
         triggerChange,
         destroy: async () => { delete wordEditorInstances[editorId]; }
       };
@@ -2398,7 +2929,7 @@
       activeCkEditors = {};
     }
 
-    async function mountCkEditorOnField(fieldKey, initialHtml) {
+    async function mountCkEditorOnField(fieldKey, initialHtml, isReg = false) {
       const textareaEl = document.getElementById('ck-target-' + fieldKey);
       if (!textareaEl) return;
       let mountDiv = document.getElementById('mount-wrap-' + fieldKey);
@@ -2410,6 +2941,7 @@
       }
       const editor = createMsWordEditor('field-' + fieldKey, mountDiv, initialHtml, {
         fullPage: false,
+        isRegulasi: isReg,
         onChange: () => updateLivePreview()
       });
       activeCkEditors[fieldKey] = editor;
@@ -2435,7 +2967,7 @@
     }
 
     /* =========================================================================
-       5. KOP SURAT (TANPA TELEPON), PENOMORAN & FORMULIR SURAT
+       5. KOP SURAT, PENOMORAN & FORMULIR SURAT
        ========================================================================= */
     function buildKopSuratHtml() {
       const inst = appState.institution;
@@ -2521,6 +3053,12 @@
       const tplId = document.getElementById('select-letter-template').value;
       const tpl = normalizeTemplateFields(appState.templates.find((t) => t.id === tplId) || appState.templates[0]);
       appState.activeTemplate = tpl;
+      const isReg = isRegulasiTemplate(tpl);
+
+      const fontBadge = document.getElementById('template-font-badge');
+      if (fontBadge) {
+        fontBadge.textContent = `🔤 Font Standar Naskah: ${getTemplateFontLabel(tpl)}`;
+      }
 
       document.getElementById('input-klasifikasi').value = tpl.defaultClassification || '000.1';
       onClassificationInput();
@@ -2543,12 +3081,12 @@
 
       for (const f of tpl.fields || []) {
         if (f.type === 'richtext' || f.type === 'textarea') {
-          await mountCkEditorOnField(f.key, f.defaultValue || '');
+          await mountCkEditorOnField(f.key, f.defaultValue || '', isReg);
         }
       }
 
       const existingTembusan = document.getElementById('ck-target-tembusan')?.value || '';
-      await mountCkEditorOnField('tembusan', existingTembusan);
+      await mountCkEditorOnField('tembusan', existingTembusan, isReg);
 
       autoGenerateLetterNumber();
       updateLivePreview();
@@ -2668,7 +3206,7 @@
       updateLivePreview();
     }
 
-    function buildLampiranTujuanPageHtml(recipients, meta) {
+    function buildLampiranTujuanPageHtml(recipients) {
       const rowsHtml = recipients.map((r, i) => `
         <tr>
           <td style="padding:4px 6px 4px 0; width:28px; vertical-align:top;">${i + 1}.</td>
@@ -2693,6 +3231,13 @@
       `;
     }
 
+    function stripHtmlToPlainText(htmlStr) {
+      if (!htmlStr) return '';
+      const tmp = document.createElement('div');
+      tmp.innerHTML = htmlStr;
+      return (tmp.textContent || tmp.innerText || '').replace(/\u00A0/g, ' ').trim();
+    }
+
     function updateLivePreview() {
       const tpl = appState.activeTemplate;
       if (!tpl) return;
@@ -2704,7 +3249,7 @@
       const tembusanVal = activeCkEditors['tembusan'] ? activeCkEditors['tembusan'].getData() : '';
       const tembusanTa = document.getElementById('ck-target-tembusan');
       if (tembusanTa) tembusanTa.value = tembusanVal;
-      const tembusanPlain = tembusanVal.replace(/<[^>]*>/g, '').trim();
+      const tembusanPlain = stripHtmlToPlainText(tembusanVal);
       const tembusanHtml = tembusanPlain
         ? `<div style="margin-top:20px; font-size:10.5pt;"><div><u>Tembusan disampaikan kepada Yth.:</u></div><div>${tembusanVal}</div></div>`
         : '';
@@ -2732,12 +3277,12 @@
         values[f.key] = getFieldValue(f);
       });
 
-      const pakaianPlain = (values.pakaian_acara || '').replace(/<[^>]*>/g, '').replace(/&nbsp;/gi, '').trim();
+      const pakaianPlain = stripHtmlToPlainText(values.pakaian_acara || '');
       values.pakaian_acara_blok = pakaianPlain
         ? `<tr><td style="padding:3px 0; vertical-align:top;">Pakaian</td><td style="vertical-align:top;">:</td><td>${values.pakaian_acara}</td></tr>`
         : '';
 
-      const catatanPlain = (values.catatan_acara || '').replace(/<[^>]*>/g, '').replace(/&nbsp;/gi, '').trim();
+      const catatanPlain = stripHtmlToPlainText(values.catatan_acara || '');
       values.catatan_acara_blok = catatanPlain
         ? `<tr><td style="padding:3px 0; vertical-align:top;">Catatan</td><td style="vertical-align:top;">:</td><td>${values.catatan_acara}</td></tr>`
         : '';
@@ -2746,29 +3291,35 @@
       let extraLampiranPageHtml = '';
       if (multiList.length > 5) {
         values.jabatan_tujuan = 'Daftar Terlampir';
-        extraLampiranPageHtml = buildLampiranTujuanPageHtml(multiList, {
-          districtName: inst.districtName || 'Kecamatan Tangen',
-          nomorSurat: nomorSuratVal,
-          tanggalSurat: tanggalSuratVal,
-          perihal: values.perihal || tpl.name,
-          otoritasPenandatangan: otoritasVal,
-          namaPenandatangan: namaTtdVal,
-          pangkatPenandatangan: pangkatTtdVal,
-          nipPenandatangan: nipTtdVal,
-        });
+        extraLampiranPageHtml = buildLampiranTujuanPageHtml(multiList);
       } else if (multiList.length > 0) {
         values.jabatan_tujuan = '<br/>' + multiList.map((r, i) => `${i + 1}. ${r}`).join('<br/>');
       }
 
       let renderedBody = tpl.bodyHtml || '';
-      if (tembusanPlain && !/{{\s*tembusan_blok\s*}}/.test(renderedBody)) {
+
+      if (tpl.id === 'tpl-02-surat-undangan') {
+        if (renderedBody.includes('{{pakaian_acara}}')) {
+          renderedBody = renderedBody.replace(
+            /<tr[^>]*>\s*<td[^>]*>\s*Pakaian\s*<\/td>\s*<td[^>]*>\s*:\s*<\/td>\s*<td[^>]*>\s*{{\s*pakaian_acara\s*}}\s*<\/td>\s*<\/tr>/gi,
+            '{{pakaian_acara_blok}}\n{{catatan_acara_blok}}'
+          );
+        }
+        if (renderedBody.includes('{{pakaian_acara_blok}}') && !renderedBody.includes('{{catatan_acara_blok}}')) {
+          renderedBody = renderedBody.replace('{{pakaian_acara_blok}}', '{{pakaian_acara_blok}}\n{{catatan_acara_blok}}');
+        }
+      }
+
+      if (tembusanPlain && !/\{\{\s*tembusan_blok\s*\}\}/.test(renderedBody)) {
         renderedBody += '<div>{{tembusan_blok}}</div>';
       }
+
       Object.entries(values).forEach(([k, v]) => {
-        renderedBody = renderedBody.replace(new RegExp(`{{\s*${k}\s*}}`, 'g'), v);
+        const pattern = new RegExp('\\{\\{\\s*' + k + '\\s*\\}\\}', 'g');
+        renderedBody = renderedBody.replace(pattern, () => v);
       });
 
-      const unresolved = renderedBody.match(/{{\s*[a-zA-Z0-9_]+\s*}}/g) || [];
+      const unresolved = renderedBody.match(/\{\{\s*[a-zA-Z0-9_]+\s*\}\}/g) || [];
       const alertBox = document.getElementById('unresolved-placeholder-alert');
       if (unresolved.length > 0) {
         alertBox.style.display = 'block';
@@ -2778,7 +3329,9 @@
       }
 
       const paper = document.getElementById('a4-document-preview');
-      paper.className = 'a4-paper' + (tpl.orientation === 'landscape' ? ' landscape' : '');
+      const isReg = isRegulasiTemplate(tpl);
+      paper.className = 'a4-paper' + (tpl.orientation === 'landscape' ? ' landscape' : '') + (isReg ? ' font-regulasi' : '');
+      paper.style.fontFamily = getTemplateFontFamily(tpl);
       const m = tpl.margins || STD_MARGINS;
       paper.style.padding = `${m.top}mm ${m.right}mm ${m.bottom}mm ${m.left}mm`;
 
@@ -2813,7 +3366,7 @@
       (tpl.fields || []).forEach((f) => {
         const val = getFieldValue(f);
         formData[f.key] = val;
-        const plainText = val.replace(/<[^>]*>/g, '').trim();
+        const plainText = stripHtmlToPlainText(val);
         if (f.required && !plainText) missingRequired = true;
       });
 
@@ -2916,6 +3469,7 @@
     function exportToWordDoc() {
       const tpl = appState.activeTemplate;
       const m = tpl?.margins || STD_MARGINS;
+      const fontFamilyCss = getTemplateFontFamily(tpl);
       const previewClone = document.getElementById('a4-document-preview').cloneNode(true);
       previewClone.querySelectorAll('.lampiran-tujuan-badge').forEach((el) => el.remove());
       previewClone.querySelectorAll('.lampiran-tujuan-page').forEach((el) => {
@@ -2934,7 +3488,7 @@
           <style>
             @page WordSection1 { size: 210mm 297mm; margin: ${m.top}mm ${m.right}mm ${m.bottom}mm ${m.left}mm; }
             div.WordSection1 { page: WordSection1; }
-            body { font-family: 'Bookman Old Style', Georgia, 'Times New Roman', serif; font-size: 12pt; line-height: 1.35; color: #000000; }
+            body { font-family: ${fontFamilyCss}; font-size: 12pt; line-height: 1.35; color: #000000; }
             p { margin-top: 0; margin-bottom: 8pt; }
             .kop-border-double { border-bottom: 3pt double #000000; padding-bottom: 6pt; margin-bottom: 14pt; }
             .kop-border-single { border-bottom: 1.5pt solid #000000; padding-bottom: 6pt; margin-bottom: 14pt; }
@@ -2957,7 +3511,7 @@
     }
 
     /* =========================================================================
-       7. ADVANCED VISUAL TEMPLATE EDITOR (CKEDITOR 5 CLASSIC)
+       7. ADVANCED VISUAL TEMPLATE EDITOR
        ========================================================================= */
     const AVAILABLE_PLACEHOLDERS = [
       '{{nomor_surat}}', '{{kode_klasifikasi}}', '{{sifat_surat}}', '{{lampiran}}',
@@ -2975,7 +3529,7 @@
 
       if (!vteCkEditor) {
         const mountEl = document.getElementById('vte-word-editor-mount');
-        vteCkEditor = createMsWordEditor('vte-main-doc', mountEl, '', { fullPage: true });
+        vteCkEditor = createMsWordEditor('vte-main-doc', mountEl, '', { fullPage: true, isRegulasi: false });
       }
       loadTemplateIntoVisualEditor();
     }
@@ -2998,6 +3552,7 @@
       document.getElementById('vte-margin-right').value = m.right;
 
       if (vteCkEditor) {
+        if (vteCkEditor.setBaseFont) vteCkEditor.setBaseFont(isRegulasiTemplate(tpl));
         vteCkEditor.setData(tpl.bodyHtml || '');
       }
     }
@@ -3353,7 +3908,7 @@
           <div>
             <span class="badge badge-navy">${t.category}</span>
             <h4 style="margin:8px 0 4px; font-size:14px;">${t.name}</h4>
-            <div style="font-size:12px; color:var(--slate-500);">Klasifikasi: ${t.defaultClassification} • ${t.orientation.toUpperCase()}</div>
+            <div style="font-size:12px; color:var(--slate-500);">Klasifikasi: ${t.defaultClassification} • ${isRegulasiTemplate(t) ? 'Bookman Old Style 12pt' : 'Arial 12pt'}</div>
           </div>
           <div style="display:flex; gap:6px; margin-top:12px;">
             <button class="btn btn-primary btn-sm" style="flex:1;" onclick="startLetterWithTemplate('${t.id}')">Gunakan</button>
@@ -3466,9 +4021,8 @@
 
     window.addEventListener('DOMContentLoaded', async () => {
       await seedAndLoadData();
-      setAppMode(appState.mode);
       await initCreateLetterForm();
-      renderDashboard();
+      applyAuthenticatedSession();
     });
   </script>
 </body>
