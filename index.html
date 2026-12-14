@@ -2311,13 +2311,24 @@
           if (idxPakaian >= 0) tpl.fields.splice(idxPakaian + 1, 0, catatanField);
           else tpl.fields.push(catatanField);
         }
-        if (tpl.bodyHtml && tpl.bodyHtml.includes('{{pakaian_acara}}')) {
+        if (tpl.bodyHtml) {
           tpl.bodyHtml = tpl.bodyHtml.replace(
-            /<tr[^>]*>\s*<td[^>]*>\s*Pakaian\s*<\/td>\s*<td[^>]*>\s*:\s*<\/td>\s*<td[^>]*>\s*{{\s*pakaian_acara\s*}}\s*<\/td>\s*<\/tr>/gi,
-            '{{pakaian_acara_blok}}\n            {{catatan_acara_blok}}'
+            /<tr[^>]*>\s*<td[^>]*>\s*Pakaian\s*<\/td>\s*<td[^>]*>\s*:\s*<\/td>\s*<td[^>]*>[\s\S]*?<\/td>\s*<\/tr>/gi,
+            '{{pakaian_acara_blok}}'
           );
-        } else if (tpl.bodyHtml && tpl.bodyHtml.includes('{{pakaian_acara_blok}}') && !tpl.bodyHtml.includes('{{catatan_acara_blok}}')) {
-          tpl.bodyHtml = tpl.bodyHtml.replace('{{pakaian_acara_blok}}', '{{pakaian_acara_blok}}\n            {{catatan_acara_blok}}');
+          tpl.bodyHtml = tpl.bodyHtml.replace(
+            /<tr[^>]*>\s*<td[^>]*>\s*Catatan\s*<\/td>\s*<td[^>]*>\s*:\s*<\/td>\s*<td[^>]*>[\s\S]*?<\/td>\s*<\/tr>/gi,
+            '{{catatan_acara_blok}}'
+          );
+          if (tpl.bodyHtml.includes('{{pakaian_acara}}')) {
+            tpl.bodyHtml = tpl.bodyHtml.replace(/{{\s*pakaian_acara\s*}}/gi, '{{pakaian_acara_blok}}');
+          }
+          if (tpl.bodyHtml.includes('{{catatan_acara}}')) {
+            tpl.bodyHtml = tpl.bodyHtml.replace(/{{\s*catatan_acara\s*}}/gi, '{{catatan_acara_blok}}');
+          }
+          if (tpl.bodyHtml.includes('{{pakaian_acara_blok}}') && !tpl.bodyHtml.includes('{{catatan_acara_blok}}')) {
+            tpl.bodyHtml = tpl.bodyHtml.replace('{{pakaian_acara_blok}}', '{{pakaian_acara_blok}}\n            {{catatan_acara_blok}}');
+          }
         }
       }
       return tpl;
@@ -3279,12 +3290,12 @@
 
       const pakaianPlain = stripHtmlToPlainText(values.pakaian_acara || '');
       values.pakaian_acara_blok = pakaianPlain
-        ? `<tr><td style="padding:3px 0; vertical-align:top;">Pakaian</td><td style="vertical-align:top;">:</td><td>${values.pakaian_acara}</td></tr>`
+        ? `<tr><td style="width:130px; padding:3px 0; vertical-align:top;">Pakaian</td><td style="width:14px; vertical-align:top;">:</td><td style="padding:3px 0; vertical-align:top;">${values.pakaian_acara}</td></tr>`
         : '';
 
       const catatanPlain = stripHtmlToPlainText(values.catatan_acara || '');
       values.catatan_acara_blok = catatanPlain
-        ? `<tr><td style="padding:3px 0; vertical-align:top;">Catatan</td><td style="vertical-align:top;">:</td><td>${values.catatan_acara}</td></tr>`
+        ? `<tr><td style="width:130px; padding:3px 0; vertical-align:top;">Catatan</td><td style="width:14px; vertical-align:top;">:</td><td style="padding:3px 0; vertical-align:top;">${values.catatan_acara}</td></tr>`
         : '';
 
       const multiList = appState.multiRecipients || [];
@@ -3299,15 +3310,32 @@
       let renderedBody = tpl.bodyHtml || '';
 
       if (tpl.id === 'tpl-02-surat-undangan') {
+        renderedBody = renderedBody.replace(
+          /<tr[^>]*>\s*<td[^>]*>\s*Pakaian\s*<\/td>\s*<td[^>]*>\s*:\s*<\/td>\s*<td[^>]*>[\s\S]*?<\/td>\s*<\/tr>/gi,
+          '{{pakaian_acara_blok}}'
+        );
+        renderedBody = renderedBody.replace(
+          /<tr[^>]*>\s*<td[^>]*>\s*Catatan\s*<\/td>\s*<td[^>]*>\s*:\s*<\/td>\s*<td[^>]*>[\s\S]*?<\/td>\s*<\/tr>/gi,
+          '{{catatan_acara_blok}}'
+        );
         if (renderedBody.includes('{{pakaian_acara}}')) {
-          renderedBody = renderedBody.replace(
-            /<tr[^>]*>\s*<td[^>]*>\s*Pakaian\s*<\/td>\s*<td[^>]*>\s*:\s*<\/td>\s*<td[^>]*>\s*{{\s*pakaian_acara\s*}}\s*<\/td>\s*<\/tr>/gi,
-            '{{pakaian_acara_blok}}\n{{catatan_acara_blok}}'
-          );
+          renderedBody = renderedBody.replace(/{{\s*pakaian_acara\s*}}/gi, '{{pakaian_acara_blok}}');
+        }
+        if (renderedBody.includes('{{catatan_acara}}')) {
+          renderedBody = renderedBody.replace(/{{\s*catatan_acara\s*}}/gi, '{{catatan_acara_blok}}');
         }
         if (renderedBody.includes('{{pakaian_acara_blok}}') && !renderedBody.includes('{{catatan_acara_blok}}')) {
           renderedBody = renderedBody.replace('{{pakaian_acara_blok}}', '{{pakaian_acara_blok}}\n{{catatan_acara_blok}}');
         }
+        // Pastikan blok tabel {{pakaian_acara_blok}} / {{catatan_acara_blok}} berada di dalam <tbody> tabel acara (bukan di luar <table> yang menyebabkan browser mengeluarkan <tr> menjadi teks sejajar)
+        renderedBody = renderedBody.replace(
+          /(<table[^>]*>[\s\S]*?Acara[\s\S]*?)<\/tbody>\s*<\/table>\s*(\{\{\s*pakaian_acara_blok\s*\}\}\s*(?:\{\{\s*catatan_acara_blok\s*\}\})?)/gi,
+          '$1$2</tbody></table>'
+        );
+        renderedBody = renderedBody.replace(
+          /(<table[^>]*>[\s\S]*?Acara[\s\S]*?)<\/table>\s*(\{\{\s*pakaian_acara_blok\s*\}\}\s*(?:\{\{\s*catatan_acara_blok\s*\}\})?)/gi,
+          '$1$2</table>'
+        );
       }
 
       if (tembusanPlain && !/\{\{\s*tembusan_blok\s*\}\}/.test(renderedBody)) {
