@@ -1543,9 +1543,9 @@
       id: 'institution',
       provinceName: 'PEMERINTAH KABUPATEN SRAGEN',
       districtName: 'KECAMATAN TANGEN',
-      address: 'Jalan Raya Tangen - Galeh Km. 01, Tangen, Sragen',
+      address: 'Jalan Raya Ganefo No. 10, Katelan, Tangen, Sragen',
       postalCode: '57261',
-      email: 'kec.tangen@sragenkab.go.id',
+      email: 'tangen@sragenkab.go.id',
       website: 'https://tangen.sragenkab.go.id',
       cityLocation: 'Tangen',
       kopBorderStyle: 'DOUBLE',
@@ -1664,8 +1664,33 @@
 
     /* =========================================================================
        2. KATALOG 31 TEMPLATE NASKAH DINAS
+       (Standar Kepada Yth. di Kiri Bawah sesuai Permendagri 18/2024 & Perbup Sragen 42/2023)
        ========================================================================= */
     const STD_MARGINS = { top: 20, bottom: 20, left: 25, right: 20 };
+
+    const STANDARD_KEPADA_HEADER_HTML = `
+      <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+        <tr>
+          <td style="width:62%; vertical-align:top;">
+            <table style="width:100%; border-collapse:collapse;">
+              <tr><td style="width:92px;">Nomor</td><td style="width:14px;">:</td><td>{{nomor_surat}}</td></tr>
+              <tr><td>Sifat</td><td>:</td><td>{{sifat_surat}}</td></tr>
+              <tr><td>Lampiran</td><td>:</td><td>{{lampiran}}</td></tr>
+              <tr><td style="vertical-align:top;">Hal</td><td style="vertical-align:top;">:</td><td><strong>{{perihal}}</strong></td></tr>
+            </table>
+          </td>
+          <td style="width:38%; vertical-align:top; text-align:left; padding-left:10px;">
+            <div>{{tempat_surat}}, {{tanggal_surat}}</div>
+          </td>
+        </tr>
+      </table>
+      <div style="margin-bottom:14px; line-height:1.35;">
+        <div>Kepada</div>
+        <div>Yth. {{jabatan_tujuan}}</div>
+        <div>di -</div>
+        <div style="padding-left:24px; text-decoration:underline;">{{alamat_tujuan}}</div>
+      </div>
+    `;
 
     function isRegulasiTemplate(tplOrCategory) {
       const cat = typeof tplOrCategory === 'string' ? tplOrCategory : (tplOrCategory?.category || '');
@@ -1697,25 +1722,7 @@
           { key: 'isi_surat', label: 'Isi Naskah Surat', type: 'richtext', required: true, defaultValue: defaultIsiHtml },
         ],
         bodyHtml: `
-          <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
-            <tr>
-              <td style="width:56%; vertical-align:top;">
-                <table style="width:100%; border-collapse:collapse;">
-                  <tr><td style="width:82px;">Nomor</td><td style="width:14px;">:</td><td>{{nomor_surat}}</td></tr>
-                  <tr><td>Sifat</td><td>:</td><td>{{sifat_surat}}</td></tr>
-                  <tr><td>Lampiran</td><td>:</td><td>{{lampiran}}</td></tr>
-                  <tr><td style="vertical-align:top;">Hal</td><td style="vertical-align:top;">:</td><td><strong>{{perihal}}</strong></td></tr>
-                </table>
-              </td>
-              <td style="width:44%; vertical-align:top; padding-left:14px;">
-                <div>{{tempat_surat}}, {{tanggal_surat}}</div>
-                <div style="margin-top:8px;">Kepada</div>
-                <div>Yth. {{jabatan_tujuan}}</div>
-                <div>di -</div>
-                <div style="padding-left:20px; text-decoration:underline;">{{alamat_tujuan}}</div>
-              </td>
-            </tr>
-          </table>
+          ${STANDARD_KEPADA_HEADER_HTML}
           <div style="text-align:justify;">{{isi_surat}}</div>
           <div class="signature-block" style="margin-top:26px; width:46%; margin-left:54%; text-align:left;">
             <div>{{otoritas_penandatangan}}</div>
@@ -1781,25 +1788,7 @@
           { key: 'penutup_undangan', label: 'Kalimat Penutup', type: 'richtext', required: true, defaultValue: '<p style="text-indent:30px;">Demikian undangan ini kami sampaikan, atas perhatian dan kehadirannya diucapkan terima kasih.</p>' },
         ],
         bodyHtml: `
-          <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
-            <tr>
-              <td style="width:56%; vertical-align:top;">
-                <table style="width:100%; border-collapse:collapse;">
-                  <tr><td style="width:82px;">Nomor</td><td style="width:14px;">:</td><td>{{nomor_surat}}</td></tr>
-                  <tr><td>Sifat</td><td>:</td><td>{{sifat_surat}}</td></tr>
-                  <tr><td>Lampiran</td><td>:</td><td>{{lampiran}}</td></tr>
-                  <tr><td style="vertical-align:top;">Hal</td><td style="vertical-align:top;">:</td><td><strong>{{perihal}}</strong></td></tr>
-                </table>
-              </td>
-              <td style="width:44%; vertical-align:top; padding-left:14px;">
-                <div>{{tempat_surat}}, {{tanggal_surat}}</div>
-                <div style="margin-top:8px;">Kepada</div>
-                <div>Yth. {{jabatan_tujuan}}</div>
-                <div>di -</div>
-                <div style="padding-left:20px; text-decoration:underline;">{{alamat_tujuan}}</div>
-              </td>
-            </tr>
-          </table>
+          ${STANDARD_KEPADA_HEADER_HTML}
           <div>{{pembuka_undangan}}</div>
           <table style="border-collapse:collapse; margin:8px 0 10px 30px; width:92%;">
             <tr><td style="width:130px; padding:3px 0; vertical-align:top;">Hari / Tanggal</td><td style="width:14px; vertical-align:top;">:</td><td>{{hari_tanggal_acara}}</td></tr>
@@ -1832,7 +1821,12 @@
         ],
         bodyHtml: `
           <div style="text-align:right; margin-bottom:10px;">{{tempat_surat}}, {{tanggal_surat}}</div>
-          <div style="margin-bottom:14px;">Kepada Yth.<br/>{{jabatan_tujuan}}<br/>di - <u>{{alamat_tujuan}}</u></div>
+          <div style="margin-bottom:14px; line-height:1.35;">
+            <div>Kepada</div>
+            <div>Yth. {{jabatan_tujuan}}</div>
+            <div>di -</div>
+            <div style="padding-left:24px; text-decoration:underline;">{{alamat_tujuan}}</div>
+          </div>
           <div style="text-align:center; margin-bottom:12px;">
             <div style="font-size:13pt; font-weight:bold; text-decoration:underline;">SURAT PENGANTAR</div>
             <div>NOMOR : {{nomor_surat}}</div>
@@ -2277,6 +2271,48 @@
       });
     }
 
+    function upgradeKepadaLayoutInHtml(htmlStr) {
+      if (!htmlStr) return htmlStr;
+      let updated = htmlStr;
+
+      // 1. Migrasi layout lama (Kepada Yth. di kolom kanan tabel Nomor/Sifat/Lampiran/Hal) ke posisi kiri bawah standar terbaru
+      const oldSplitHeaderRegex = /<table[^>]*>\s*(?:<tbody>\s*)?<tr>\s*<td[^>]*>\s*(<table[^>]*>[\s\S]*?Nomor[\s\S]*?<\/table>)\s*<\/td>\s*<td[^>]*>\s*<div>\s*(\{\{\s*tempat_surat\s*\}\}\s*,\s*\{\{\s*tanggal_surat\s*\}\})\s*<\/div>\s*<div[^>]*>\s*Kepada\s*<\/div>\s*<div>\s*Yth\.\s*(\{\{\s*jabatan_tujuan\s*\}\})\s*<\/div>\s*<div>\s*di\s*-\s*<\/div>\s*<div[^>]*>\s*(\{\{\s*alamat_tujuan\s*\}\})\s*<\/div>\s*<\/td>\s*<\/tr>\s*(?:<\/tbody>\s*)?<\/table>/i;
+
+      if (oldSplitHeaderRegex.test(updated)) {
+        updated = updated.replace(oldSplitHeaderRegex, (_match, leftTable, dateToken, tujuanToken, alamatToken) => `
+          <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+            <tr>
+              <td style="width:62%; vertical-align:top;">${leftTable}</td>
+              <td style="width:38%; vertical-align:top; text-align:left; padding-left:10px;">
+                <div>${dateToken}</div>
+              </td>
+            </tr>
+          </table>
+          <div style="margin-bottom:14px; line-height:1.35;">
+            <div>Kepada</div>
+            <div>Yth. ${tujuanToken}</div>
+            <div>di -</div>
+            <div style="padding-left:24px; text-decoration:underline;">${alamatToken}</div>
+          </div>
+        `);
+      }
+
+      // 2. Migrasi format Surat Pengantar lama (Kepada Yth. 1 baris) menjadi 4 baris standar tata naskah dinas
+      const oldPengantarRegex = /<div[^>]*>\s*Kepada Yth\.\s*<br\s*\/?>\s*(\{\{\s*jabatan_tujuan\s*\}\})\s*<br\s*\/?>\s*di\s*-\s*<u>\s*(\{\{\s*alamat_tujuan\s*\}\})\s*<\/u>\s*<\/div>/i;
+      if (oldPengantarRegex.test(updated)) {
+        updated = updated.replace(oldPengantarRegex, (_m, tujuanToken, alamatToken) => `
+          <div style="margin-bottom:14px; line-height:1.35;">
+            <div>Kepada</div>
+            <div>Yth. ${tujuanToken}</div>
+            <div>di -</div>
+            <div style="padding-left:24px; text-decoration:underline;">${alamatToken}</div>
+          </div>
+        `);
+      }
+
+      return updated;
+    }
+
     function normalizeTemplateFields(tpl) {
       const longKeys = [
         'isi_surat', 'dasar_surat', 'untuk_tugas', 'pendahuluan', 'pelaksanaan',
@@ -2291,6 +2327,10 @@
         }
         return f;
       });
+
+      if (tpl.bodyHtml) {
+        tpl.bodyHtml = upgradeKepadaLayoutInHtml(tpl.bodyHtml);
+      }
 
       if (tpl.id === 'tpl-02-surat-undangan') {
         const pakaianField = tpl.fields.find((f) => f.key === 'pakaian_acara');
@@ -3232,8 +3272,9 @@
             DAFTAR PENERIMA SURAT
           </div>
 
-          <div style="margin-left:12px; margin-bottom:18px;">
-            <div style="margin-bottom:8px;">Kepada Yth. :</div>
+          <div style="margin-left:12px; margin-bottom:18px; line-height:1.35;">
+            <div>Kepada</div>
+            <div style="margin-bottom:8px;">Yth. :</div>
             <table style="border-collapse:collapse; width:100%; margin-left:12px;">
               ${rowsHtml}
             </table>
@@ -3304,10 +3345,10 @@
         values.jabatan_tujuan = 'Daftar Terlampir';
         extraLampiranPageHtml = buildLampiranTujuanPageHtml(multiList);
       } else if (multiList.length > 0) {
-        values.jabatan_tujuan = '<br/>' + multiList.map((r, i) => `${i + 1}. ${r}`).join('<br/>');
+        values.jabatan_tujuan = '<br/>' + multiList.map((r, i) => `<span style="display:inline-block; padding-left:24px;">${i + 1}. ${r}</span>`).join('<br/>');
       }
 
-      let renderedBody = tpl.bodyHtml || '';
+      let renderedBody = upgradeKepadaLayoutInHtml(tpl.bodyHtml || '');
 
       if (tpl.id === 'tpl-02-surat-undangan') {
         renderedBody = renderedBody.replace(
@@ -3327,7 +3368,6 @@
         if (renderedBody.includes('{{pakaian_acara_blok}}') && !renderedBody.includes('{{catatan_acara_blok}}')) {
           renderedBody = renderedBody.replace('{{pakaian_acara_blok}}', '{{pakaian_acara_blok}}\n{{catatan_acara_blok}}');
         }
-        // Pastikan blok tabel {{pakaian_acara_blok}} / {{catatan_acara_blok}} berada di dalam <tbody> tabel acara (bukan di luar <table> yang menyebabkan browser mengeluarkan <tr> menjadi teks sejajar)
         renderedBody = renderedBody.replace(
           /(<table[^>]*>[\s\S]*?Acara[\s\S]*?)<\/tbody>\s*<\/table>\s*(\{\{\s*pakaian_acara_blok\s*\}\}\s*(?:\{\{\s*catatan_acara_blok\s*\}\})?)/gi,
           '$1$2</tbody></table>'
